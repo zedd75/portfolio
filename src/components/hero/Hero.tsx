@@ -20,6 +20,7 @@ export function Hero() {
       </nav>
       <nav className="hero__links hero__links--projects" aria-label="Projets">
         <span className="hero__label">Projets</span>
+        <ProjectLink id="cometstudio" />
         <ProjectLink id="luminaa" />
       </nav>
     </div>

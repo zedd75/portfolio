@@ -63,6 +63,7 @@ export function ProjectPanel({ id }: { id: ProjectId }) {
       id={id}
       className="panel"
       data-open={isOpen}
+      data-rich={Boolean(project.sections)}
       aria-labelledby={`${id}-title`}
       aria-hidden={!isOpen}
       inert={!isOpen}
@@ -77,47 +78,68 @@ export function ProjectPanel({ id }: { id: ProjectId }) {
         </p>
       ))}
 
-      {project.video ? (
-        <button
-          type="button"
-          className="panel__player"
-          data-paused={paused}
-          aria-label={paused ? `Lire la démonstration de ${project.name}` : "Mettre la vidéo en pause"}
-          onClick={togglePlay}
-        >
-          <video
-            ref={video}
-            className="panel__video"
-            src={project.video.src}
-            poster={project.video.poster}
-            muted
-            loop
-            playsInline
-            preload="none"
-            onPlay={() => setPaused(false)}
-            onPause={() => setPaused(true)}
-          />
-          <span className="panel__play" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="currentColor">
-              <path d="M7 4.5v15l13-7.5z" />
-            </svg>
-          </span>
-        </button>
-      ) : (
-        <div className="panel__video panel__video--empty">
-          <span>Vidéo de démonstration à venir</span>
+      {project.sections && (
+        <div className="panel__sections">
+          {project.sections.map((section) => (
+            <section key={section.title} className="panel__section">
+              <h3>{section.title}</h3>
+              <p>{section.text}</p>
+            </section>
+          ))}
         </div>
       )}
 
-      <ul className="panel__facts">
-        {project.facts.map((fact) => (
-          <li key={fact}>{fact}</li>
-        ))}
-      </ul>
+      {/* Vidéo et faits : empilés, ou côte à côte dans une fenêtre plus fournie. */}
+      <div className="panel__media">
+        {project.video ? (
+          <button
+            type="button"
+            className="panel__player"
+            data-paused={paused}
+            aria-label={paused ? `Lire la démonstration de ${project.name}` : "Mettre la vidéo en pause"}
+            onClick={togglePlay}
+          >
+            <video
+              ref={video}
+              className="panel__video"
+              src={project.video.src}
+              poster={project.video.poster}
+              muted
+              loop
+              playsInline
+              preload="none"
+              onPlay={() => setPaused(false)}
+              onPause={() => setPaused(true)}
+            />
+            <span className="panel__play" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M7 4.5v15l13-7.5z" />
+              </svg>
+            </span>
+          </button>
+        ) : (
+          <div className="panel__video panel__video--empty">
+            <span>Vidéo de démonstration à venir</span>
+          </div>
+        )}
 
-      <button type="button" className="panel__close" onClick={close}>
-        Fermer
-      </button>
+        <ul className="panel__facts">
+          {project.facts.map((fact) => (
+            <li key={fact}>{fact}</li>
+          ))}
+        </ul>
+      </div>
+
+      <div className="panel__actions">
+        {project.links?.map((link) => (
+          <a key={link.href} className="panel__link" href={link.href} target="_blank" rel="noopener">
+            {link.label} <span aria-hidden="true">↗</span>
+          </a>
+        ))}
+        <button type="button" className="panel__close" onClick={close}>
+          Fermer
+        </button>
+      </div>
     </aside>
   );
 }

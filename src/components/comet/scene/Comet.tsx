@@ -5,6 +5,7 @@ import { Euler, Vector3 } from "three";
 import { cloud, geometry as shape, palette, SEED, volumes } from "../config";
 import type { Quality } from "../quality";
 import { Coma } from "./Coma";
+import { CometHit } from "./CometHit";
 import { DustTail } from "./DustTail";
 import { IonTail } from "./IonTail";
 import { Jets } from "./Jets";
@@ -22,6 +23,7 @@ export function Comet({ quality }: { quality: Quality }) {
 
   return (
     <group>
+      <CometHit />
       <Coma intensity={1.1} />
       <group rotation={shape.tilt}>
         <TailVolume settings={volumes.dust} seed={3.7} />

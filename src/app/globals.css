@@ -76,14 +76,58 @@ body {
   color: #e7c27c;
 }
 
+/*
+ * Logo CometStudio accroché au-dessus de la comète : le point d'ancrage est
+ * le bas-centre du logo. Léger halo froid pour qu'il se détache sur le noyau.
+ */
+.scene-logo {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.scene-logo img {
+  display: block;
+  width: clamp(5.5rem, 7vw, 8rem);
+  height: auto;
+  transform: translate(-50%, -100%);
+  opacity: 0.88;
+  filter: drop-shadow(0 0 10px rgba(159, 212, 255, 0.35)) drop-shadow(0 2px 6px rgba(3, 5, 10, 0.8));
+  transition: opacity 0.3s ease, filter 0.3s ease;
+  user-select: none;
+}
+
+.scene-logo--action img {
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.scene-logo--action img:hover {
+  opacity: 1;
+  filter: drop-shadow(0 0 14px rgba(201, 158, 76, 0.6)) drop-shadow(0 2px 6px rgba(3, 5, 10, 0.8));
+}
+
+.scene-logo {
+  transition: opacity 0.4s ease;
+}
+
+.stage:has(.panel[data-open="true"]) .scene-logo {
+  opacity: 0 !important;
+}
+
 /* Fenêtre d'un projet. Fond plein (pas de flou d'arrière-plan : trop coûteux au-dessus de la 3D). */
 .panel {
   position: absolute;
   top: 50%;
   right: clamp(1rem, 4vw, 4.5rem);
   /* Assez large pour que la vidéo se lise : environ 40 % de l'écran, jamais plus que l'écran. */
-  width: min(clamp(26rem, 42vw, 48rem), calc(100vw - 2rem));
+  --panel-w: min(clamp(26rem, 42vw, 48rem), calc(100vw - 2rem));
+  width: var(--panel-w);
   max-height: calc(100svh - 2rem);
+  display: flex;
+  flex-direction: column;
   overflow-y: auto;
   scrollbar-width: thin;
   scrollbar-color: rgba(201, 158, 76, 0.35) transparent;
@@ -98,6 +142,11 @@ body {
 
 .panel:focus {
   outline: none;
+}
+
+/* Seule la vidéo rétrécit quand la place manque ; le texte garde sa taille. */
+.panel > * {
+  flex-shrink: 0;
 }
 
 /* Pendant qu'un projet est ouvert, l'accroche s'efface pour laisser la place à l'étoile. */
@@ -164,13 +213,140 @@ body {
   border: 1px solid rgba(159, 212, 255, 0.12);
 }
 
+/* Fenêtre plus fournie (problème, solution, technique) : la vidéo cède un peu de hauteur. */
+/* Fenêtre plus fournie (problème, solution, technique) : plus large, pour que la vidéo garde de la place. */
+.panel[data-rich="true"] {
+  --panel-w: min(clamp(26rem, 52vw, 62rem), calc(100vw - 2rem));
+}
+
+/* Fenêtre fournie : la vidéo à gauche, les faits à droite, pour laisser plus de hauteur à la vidéo. */
+.panel[data-rich="true"] .panel__media {
+  flex-direction: row;
+  align-items: flex-end;
+  gap: 1.5rem;
+  max-height: calc((var(--inner-w) - 15rem) / 1.6);
+}
+
+.panel[data-rich="true"] .panel__player {
+  flex: 0 0 auto;
+  height: 100%;
+}
+
+.panel[data-rich="true"] .panel__facts {
+  flex: 1 1 12rem;
+  min-width: 12rem;
+}
+
+.panel__sections {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 1.1rem 0 0;
+}
+
+.panel__section {
+  border-top: 1px solid rgba(201, 158, 76, 0.35);
+  padding-top: 0.6rem;
+}
+
+.panel__section h3 {
+  margin: 0 0 0.35rem;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.68rem;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--brass);
+}
+
+.panel__section p {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--ink-dim);
+}
+
+.panel__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+}
+
+.panel__link {
+  font: 0.8rem var(--font-mono), monospace;
+  color: var(--ink);
+  text-decoration: none;
+  background: rgba(201, 158, 76, 0.14);
+  border: 1px solid rgba(201, 158, 76, 0.7);
+  padding: 0.5rem 1rem;
+  transition: background 0.3s;
+}
+
+.panel__link:hover,
+.panel__link:focus-visible {
+  background: rgba(201, 158, 76, 0.28);
+}
+
+.panel__link:focus-visible {
+  outline: 2px solid var(--ice);
+  outline-offset: 3px;
+}
+
+@media (max-width: 900px) {
+  .panel__sections {
+    grid-template-columns: 1fr;
+  }
+
+  .panel[data-rich="true"] .panel__media {
+    flex-direction: column;
+    align-items: stretch;
+    max-height: calc(var(--inner-w) / 1.6 + 5rem);
+  }
+
+  .panel[data-rich="true"] .panel__player {
+    flex: 1 1 0;
+    height: auto;
+  }
+
+  .panel[data-rich="true"] .panel__facts {
+    flex: 0 0 auto;
+  }
+}
+
 /* La vidéo est un bouton : un clic met en pause, un autre relance. */
+/*
+ * La vidéo prend toute la hauteur qui reste dans la fenêtre (la fenêtre est une colonne
+ * flexible bornée à la hauteur de l'écran) : grande sur un grand écran, plus petite sur
+ * un portable, jamais de défilement. Sa largeur suit, au format 16/10.
+ */
+.panel__media {
+  --inner-w: calc(var(--panel-w) - 4.5rem);
+  flex: 0 1 auto;
+  height: 100vh;
+  min-height: 10rem;
+  /* Pas plus haut que la vidéo à pleine largeur, plus la liste des faits. */
+  max-height: calc(var(--inner-w) / 1.6 + 5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  margin: 1.1rem 0 1.3rem;
+}
+
+.panel__media .panel__facts {
+  margin: 0;
+  flex-shrink: 0;
+}
+
 .panel__player {
   position: relative;
   display: block;
-  /* La vidéo prend la place qui reste en hauteur : la fenêtre tient dans l'écran sans défiler. */
-  width: min(100%, calc((100svh - 27rem) * 1.6));
-  margin: 1.1rem 0;
+  flex: 1 1 0;
+  min-height: 0;
+  align-self: flex-start;
+  aspect-ratio: 16 / 10;
+  max-width: 100%;
+  margin: 0;
   padding: 0;
   border: 0;
   background: none;
@@ -178,7 +354,11 @@ body {
 }
 
 .panel__player .panel__video {
+  width: 100%;
+  height: 100%;
   margin: 0;
+  aspect-ratio: auto;
+  object-fit: contain;
 }
 
 .panel__player:focus-visible {

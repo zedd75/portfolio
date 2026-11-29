@@ -21,6 +21,7 @@ export default function HomePage() {
           <section className="stage" aria-labelledby="hero-title">
             <CometStage />
             <Hero />
+            <ProjectPanel id="cometstudio" />
             <ProjectPanel id="luminaa" />
           </section>
         </FocusProvider>

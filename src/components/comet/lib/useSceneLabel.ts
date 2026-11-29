@@ -8,6 +8,8 @@ interface SceneLabelOptions {
   className?: string;
   /** Rend l'étiquette cliquable (même action que le clic sur le corps 3D). */
   onClick?: () => void;
+  /** Une image (logo) à la place du texte ; le texte reste en texte alternatif. */
+  image?: string;
 }
 
 /**
@@ -19,7 +21,7 @@ interface SceneLabelOptions {
 export function useSceneLabel(
   position: readonly [number, number, number],
   text: string,
-  { className = "scene-label", onClick }: SceneLabelOptions = {},
+  { className = "scene-label", onClick, image }: SceneLabelOptions = {},
 ) {
   const gl = useThree((state) => state.gl);
   const camera = useThree((state) => state.camera);
@@ -36,7 +38,15 @@ export function useSceneLabel(
     if (!host) return;
     const label = document.createElement("span");
     label.className = clickable ? `${className} ${className}--action` : className;
-    label.textContent = text;
+    if (image) {
+      const img = document.createElement("img");
+      img.src = image;
+      img.alt = text;
+      img.draggable = false;
+      label.appendChild(img);
+    } else {
+      label.textContent = text;
+    }
     /* Le clic ne doit pas remonter jusqu'à la scène, sinon il compterait deux fois. */
     const onLabelClick = (event: MouseEvent) => {
       event.stopPropagation();
@@ -50,7 +60,7 @@ export function useSceneLabel(
       label.remove();
       element.current = null;
     };
-  }, [gl, text, className, clickable]);
+  }, [gl, text, className, clickable, image]);
 
   useFrame(() => {
     const label = element.current;

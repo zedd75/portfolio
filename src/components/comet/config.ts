@@ -95,6 +95,17 @@ export const cloud = {
  * Luminaa : une étoile laiton, au-dessus des queues, plus loin dans la profondeur.
  */
 export const bodies = {
+  /** La comète elle-même : son noyau est l'origine du repère. */
+  cometstudio: {
+    label: "CometStudio",
+    position: [0, 0, 0] as const,
+    /** Le logo d'Omar flotte juste au-dessus du halo du noyau. */
+    logo: "/brand/cometstudio-logo.svg",
+    logoAnchor: [0, 0.5, 0] as const,
+    hitRadius: 0.45,
+    /** De près, le noyau à gauche et ses queues qui filent derrière, la fenêtre à droite. */
+    focus: { distance: 3.8, look: [1.05, 0.12, -0.2] as const },
+  },
   luminaa: {
     label: "Luminaa",
     position: [-3.35, 1.0, -2.5] as const,

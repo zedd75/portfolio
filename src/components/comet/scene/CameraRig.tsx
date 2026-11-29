@@ -38,7 +38,10 @@ export function CameraRig() {
   const camera = useThree((state) => state.camera);
   const base = useMemo(() => new Vector3(...cam.position), []);
   const target = useMemo(() => new Vector3(...cam.target), []);
-  const poses = useMemo(() => ({ luminaa: focusPose("luminaa", base) }), [base]);
+  const poses = useMemo(
+    () => ({ cometstudio: focusPose("cometstudio", base), luminaa: focusPose("luminaa", base) }),
+    [base],
+  );
   const desired = useMemo(() => new Vector3(), []);
   const look = useMemo(() => new Vector3(...cam.target), []);
 
