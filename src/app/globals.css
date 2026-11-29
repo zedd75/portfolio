@@ -1,0 +1,385 @@
+:root {
+  --space: #03050a;
+  --ink: #e8eef6;
+  --ink-dim: #8a96a8;
+  --ice: #9fd4ff;
+  --brass: #c99e4c;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  background: var(--space);
+  color: var(--ink);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Scène plein écran : hauteur réservée d'avance, donc aucun décalage quand la 3D arrive. */
+.stage {
+  position: relative;
+  min-height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.stage__layer {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.stage__canvas {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 2.4s ease;
+}
+
+.stage__canvas[data-ready="true"] {
+  opacity: 1;
+}
+
+/* Étiquette accrochée à un corps 3D (Luminaa…) : texte net, discret, laiton. */
+.scene-label {
+  position: absolute;
+  top: 0;
+  left: 0;
+  margin: -0.45rem 0 0 1.1rem;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--brass);
+  opacity: 0.85;
+  white-space: nowrap;
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* Étiquette d'un corps cliquable : on peut viser le nom autant que l'étoile. */
+.scene-label--action {
+  pointer-events: auto;
+  cursor: pointer;
+  padding: 0.3rem 0.4rem;
+  transition: opacity 0.3s, color 0.3s;
+}
+
+.scene-label--action:hover {
+  opacity: 1;
+  color: #e7c27c;
+}
+
+/* Fenêtre d'un projet. Fond plein (pas de flou d'arrière-plan : trop coûteux au-dessus de la 3D). */
+.panel {
+  position: absolute;
+  top: 50%;
+  right: clamp(1rem, 4vw, 4.5rem);
+  /* Assez large pour que la vidéo se lise : environ 40 % de l'écran, jamais plus que l'écran. */
+  width: min(clamp(26rem, 42vw, 48rem), calc(100vw - 2rem));
+  max-height: calc(100svh - 2rem);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(201, 158, 76, 0.35) transparent;
+  padding: 1.75rem 2.25rem 1.6rem;
+  background: rgba(4, 6, 11, 0.88);
+  border: 1px solid rgba(201, 158, 76, 0.28);
+  opacity: 0;
+  visibility: hidden;
+  transform: translate3d(1.5rem, -50%, 0);
+  transition: opacity 0.45s ease, transform 0.45s ease, visibility 0s linear 0.45s;
+}
+
+.panel:focus {
+  outline: none;
+}
+
+/* Pendant qu'un projet est ouvert, l'accroche s'efface pour laisser la place à l'étoile. */
+.hero {
+  transition: opacity 0.6s ease;
+}
+
+.stage:has(.panel[data-open="true"]) .hero {
+  opacity: 0.3;
+}
+
+/* De près, le nom flotterait sur l'étoile : la fenêtre porte déjà le titre. */
+.scene-label {
+  transition: opacity 0.4s ease;
+}
+
+.stage:has(.panel[data-open="true"]) .scene-label {
+  opacity: 0 !important;
+}
+
+.stage:has(.panel[data-open="true"]) .hero:hover,
+.stage:has(.panel[data-open="true"]) .hero:focus-within {
+  opacity: 1;
+}
+
+/* À l'ouverture, on laisse d'abord la caméra partir vers l'étoile. */
+.panel[data-open="true"] {
+  opacity: 1;
+  visibility: visible;
+  transform: translate3d(0, -50%, 0);
+  transition: opacity 0.6s ease 0.5s, transform 0.6s ease 0.5s, visibility 0s linear 0s;
+}
+
+.panel__status {
+  margin: 0 0 0.6rem;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--brass);
+}
+
+.panel__title {
+  margin: 0 0 1rem;
+  font-family: var(--font-serif), serif;
+  font-weight: 400;
+  font-size: clamp(2.4rem, 3vw, 3.2rem);
+  line-height: 1;
+}
+
+.panel__text {
+  margin: 0 0 0.75rem;
+  font-size: clamp(0.95rem, 1vw, 1.08rem);
+  line-height: 1.6;
+  color: var(--ink-dim);
+}
+
+.panel__video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  margin: 1.25rem 0;
+  background: #070a12;
+  border: 1px solid rgba(159, 212, 255, 0.12);
+}
+
+/* La vidéo est un bouton : un clic met en pause, un autre relance. */
+.panel__player {
+  position: relative;
+  display: block;
+  /* La vidéo prend la place qui reste en hauteur : la fenêtre tient dans l'écran sans défiler. */
+  width: min(100%, calc((100svh - 27rem) * 1.6));
+  margin: 1.1rem 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.panel__player .panel__video {
+  margin: 0;
+}
+
+.panel__player:focus-visible {
+  outline: 2px solid var(--ice);
+  outline-offset: 3px;
+}
+
+.panel__play {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 4rem;
+  height: 4rem;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba(4, 6, 11, 0.72);
+  border: 1px solid rgba(201, 158, 76, 0.7);
+  color: var(--brass);
+  opacity: 0;
+  transform: scale(0.9);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  pointer-events: none;
+}
+
+.panel__play svg {
+  width: 1.4rem;
+  height: 1.4rem;
+  margin-left: 0.2rem;
+}
+
+.panel__player[data-paused="true"] .panel__play {
+  opacity: 1;
+  transform: none;
+}
+
+.panel__video--empty {
+  display: grid;
+  place-items: center;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: var(--ink-dim);
+}
+
+.panel__facts {
+  margin: 0 0 1.5rem;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.75rem;
+  line-height: 1.9;
+  color: var(--ink);
+}
+
+.panel__facts li::before {
+  content: "— ";
+  color: var(--brass);
+}
+
+.panel__close {
+  font: 0.8rem var(--font-mono), monospace;
+  color: var(--ink);
+  background: none;
+  border: 1px solid rgba(201, 158, 76, 0.45);
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  transition: border-color 0.3s;
+}
+
+.panel__close:hover,
+.panel__close:focus-visible {
+  border-color: var(--brass);
+}
+
+.panel__close:focus-visible {
+  outline: 2px solid var(--ice);
+  outline-offset: 3px;
+}
+
+/* Téléphone : la fenêtre monte du bas de l'écran. */
+@media (max-width: 640px) {
+  .panel {
+    top: auto;
+    bottom: 1rem;
+    right: 1rem;
+    padding: 1.5rem 1.25rem 1.25rem;
+    transform: translate3d(0, 1.5rem, 0);
+  }
+
+  .panel[data-open="true"] {
+    transform: none;
+  }
+}
+
+/* Repli sans WebGL ou avant chargement : un halo froid en CSS, jamais un écran vide. */
+.stage__fallback {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 72% 46%, rgba(159, 212, 255, 0.14), transparent 14%),
+    radial-gradient(ellipse 60% 18% at 40% 52%, rgba(111, 170, 230, 0.07), transparent 70%),
+    var(--space);
+}
+
+.hero {
+  position: absolute;
+  left: clamp(1.5rem, 6vw, 6rem);
+  bottom: clamp(2rem, 9vh, 6rem);
+  max-width: 34rem;
+  /* Garde le texte lisible quand la poussière passe derrière. */
+  text-shadow: 0 0 28px rgba(3, 5, 10, 0.85);
+}
+
+.hero__kicker {
+  margin: 0 0 1rem;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ice);
+  opacity: 0.8;
+}
+
+.hero__title {
+  margin: 0;
+  font-family: var(--font-serif), serif;
+  font-weight: 400;
+  font-size: clamp(2.75rem, 7vw, 5.5rem);
+  line-height: 0.95;
+  letter-spacing: -0.01em;
+}
+
+.hero__role {
+  margin: 1.25rem 0 0;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--ink-dim);
+}
+
+.hero__links {
+  display: flex;
+  gap: 1.5rem;
+  margin-top: 1.75rem;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.8rem;
+}
+
+.hero__links--projects {
+  margin-top: 1rem;
+  align-items: baseline;
+}
+
+.hero__label {
+  color: var(--ink-dim);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-size: 0.7rem;
+}
+
+.hero__links button {
+  font: inherit;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid rgba(201, 158, 76, 0.5);
+  border-radius: 0;
+  padding: 0 0 2px;
+  cursor: pointer;
+}
+
+.hero__links a,
+.hero__links button {
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(201, 158, 76, 0.5);
+  padding-bottom: 2px;
+  transition: border-color 0.3s;
+}
+
+.hero__links a:hover,
+.hero__links a:focus-visible,
+.hero__links button:hover,
+.hero__links button:focus-visible,
+.hero__links button[aria-expanded="true"] {
+  border-color: var(--brass);
+}
+
+.hero__links a:focus-visible,
+.hero__links button:focus-visible {
+  outline: 2px solid var(--ice);
+  outline-offset: 4px;
+}
+
+.fps {
+  position: fixed;
+  top: 0.75rem;
+  right: 0.75rem;
+  font: 11px var(--font-mono), monospace;
+  color: var(--ice);
+  background: rgba(3, 5, 10, 0.7);
+  padding: 4px 8px;
+  border: 1px solid rgba(159, 212, 255, 0.2);
+  z-index: 10;
+}

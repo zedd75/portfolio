@@ -1,0 +1,126 @@
+/**
+ * Réglages de la comète, en un seul endroit.
+ * Couleurs inspirées de la réalité : la queue de gaz (ions) est bleue et droite,
+ * la queue de poussière renvoie la lumière du Soleil et se courbe.
+ * La poussière prend un or cuivré (proche du laiton de Luminaa, en plus chaud).
+ */
+export const palette = {
+  space: "#03050a",
+  rock: "#3a4452",
+  ice: "#cfe0ef",
+  frost: "#bfe4ff",
+  comaInner: "#eaf6ff",
+  comaOuter: "#4fa3ff",
+  ionCore: "#a8dcff",
+  ionTip: "#2f6fd1",
+  dustNear: "#ffe6c4",
+  dustMid: "#d4884a",
+  dustFar: "#5c2c14",
+  jet: "#d9efff",
+  star: "#cfe2ff",
+  starWarm: "#ffd2a8",
+  spaceDust: "#7f93ad",
+  trailGold: "#e3a462",
+  trailIce: "#bfe4ff",
+} as const;
+
+/** Traînée de poussière qui suit la souris (léger, jamais envahissant). */
+export const trail = {
+  /** Nombre maximum de grains vivants en même temps (anneau recyclé). */
+  pool: 1400,
+  /** Durée de vie d'un grain, en secondes. */
+  life: 1.8,
+  /** Distance du plan de la traînée devant la caméra. */
+  depth: 4.5,
+  /** Grains émis par unité de déplacement de la souris (écran normalisé). */
+  density: 140,
+  maxPerFrame: 18,
+  size: 2.6,
+} as const;
+
+/** Repère local de la comète : le Soleil est vers +X, les queues partent vers -X. */
+export const geometry = {
+  /** Noyau rond et massif, comme une boule de glace. */
+  nucleusRadius: 0.27,
+  nucleusShape: [1.03, 0.98, 1] as const,
+  nucleusRelief: 0.16,
+  /** Orientation du système : queues légèrement vers le haut-gauche et vers le fond. */
+  tilt: [0, -0.35, -0.12] as const,
+  ion: { length: 14, speed: 0.05, size: 2.4 },
+  /** Les grains de poussière ne sont plus qu'une étincelle : le voile fait la matière. */
+  dust: { length: 10, speed: 0.022, size: 3, curve: 0.015, alpha: 0.13 },
+  jets: { reach: 0.9, push: 1.6, speed: 0.22, size: 2.2 },
+} as const;
+
+/** Voiles fibreux des queues (la « matière » ; les particules sont l'étincelle). */
+export const volumes = {
+  ion: {
+    length: 14,
+    width: 0.05,
+    growth: 0.04,
+    curve: 0,
+    fiber: 26,
+    stretch: 2.6,
+    flow: 0.22,
+    intensity: 0.6,
+    layers: 2,
+    colors: { near: "#e6f4ff", mid: "#6fb6f2", far: "#1d3f86" },
+  },
+  /** Panache cuivré : large dès le noyau, qui s'ouvre en éventail de fibres longues. */
+  dust: {
+    length: 11,
+    width: 0.24,
+    growth: 0.2,
+    curve: 0.015,
+    fiber: 16,
+    stretch: 1.3,
+    flow: 0.08,
+    intensity: 1.2,
+    layers: 2,
+    colors: { near: "#ffe9cc", mid: "#d08446", far: "#4a2311" },
+  },
+} as const;
+
+/** Grains en suspension autour de la coma, qui défilent doucement vers l'arrière. */
+export const cloud = {
+  box: [5.5, 1.6, 1.4] as const,
+  offset: [-1.6, 0, 0] as const,
+  speed: 0.6,
+  size: 1.9,
+  alpha: 0.35,
+} as const;
+
+/**
+ * Les autres corps du système (projets). Position en coordonnées du monde.
+ * Luminaa : une étoile laiton, au-dessus des queues, plus loin dans la profondeur.
+ */
+export const bodies = {
+  luminaa: {
+    label: "Luminaa",
+    position: [-3.35, 1.0, -2.5] as const,
+    /** Un petit soleil : disque visible de près, simple point brillant de loin. */
+    radius: 0.075,
+    glowSize: 1.5,
+    coronaSize: 0.95,
+    core: "#fff4e2",
+    glow: "#d9a65a",
+    sun: { hot: "#fff3d6", warm: "#ffb347", deep: "#c2410c" },
+    /** Zone cliquable, plus large que l'étoile pour viser facilement. */
+    hitRadius: 0.3,
+    /** Zoom au clic : distance de la caméra, et décalage du regard pour laisser l'étoile à gauche de la fenêtre. */
+    focus: { distance: 2.6, look: [0.55, -0.22, 0] as const },
+  },
+} as const;
+
+export const camera = {
+  fov: 30,
+  /** Caméra rapprochée : la comète occupe le premier plan. */
+  position: [1.3, 0.3, 6.6] as const,
+  target: [-2.3, -0.85, 0] as const,
+  /** Amplitude de la dérive lente et du léger suivi de la souris. */
+  drift: 0.3,
+  parallax: 0.25,
+} as const;
+
+/** Graine fixe : la comète a toujours la même forme (rendu déterministe). */
+export const SEED = 1729;
