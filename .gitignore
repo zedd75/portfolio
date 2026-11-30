@@ -5,3 +5,11 @@ next-env.d.ts
 *.tsbuildinfo
 .env*
 .claude/settings.local.json
+
+# Outils de tournage et de contrôle : profils Chrome jetables, images et captures produites
+outils/**/profile*/
+outils/**/frames*/
+outils/**/out/
+outils/**/*.mp4
+outils/**/*.jpg
+outils/**/list.txt
