@@ -116,6 +116,8 @@ export const bodies = {
     position: [-1.99, -0.11, -0.66] as const,
     /** Téléphone : nom à gauche de l'étoile, pour ne pas mordre sur le noyau. */
     portraitLabel: "left",
+    /** Téléphone couché : nom sous l'étoile, à gauche du noyau. */
+    shortLabel: "below",
     radius: 0.016,
     glowSize: 0.42,
     core: "#fff6e6",
@@ -129,6 +131,7 @@ export const bodies = {
     position: [-5.88, 0.25, -2.04] as const,
     /** Téléphone : nom au-dessus de l'étoile, hors de la ligne bleue. */
     portraitLabel: "above",
+    shortLabel: "above",
     radius: 0.016,
     glowSize: 0.42,
     core: "#fff6e6",
@@ -139,8 +142,9 @@ export const bodies = {
   luminaa: {
     label: "Luminaa",
     position: [-3.35, 1.0, -2.5] as const,
-    /** Téléphone : nom au-dessus du soleil, loin du logo CometStudio. */
+    /** Téléphone (debout ou couché) : nom au-dessus du soleil, loin du logo CometStudio. */
     portraitLabel: "above",
+    shortLabel: "above",
     /** Un petit soleil : disque visible de près, simple point brillant de loin. */
     radius: 0.075,
     glowSize: 1.5,
@@ -179,10 +183,33 @@ export const camera = {
      */
     up: [-0.35, 1, 0] as const,
   },
+  /**
+   * Écran bas et large (téléphone tenu couché) : l'accroche occupe toute la hauteur
+   * à gauche. On garde le cadrage ordinateur, un peu plus large (fov), et on décale
+   * l'image vers la droite et vers le bas (fractions de l'écran) : la comète tient
+   * dans la moitié droite, logo compris, sans passer derrière le texte.
+   */
+  short: {
+    fov: 42,
+    shift: [0.2, 0.08] as const,
+    /** Pendant le zoom sur un projet : l'image glisse un peu à gauche, la fenêtre étant à droite. */
+    focusShift: [-0.12, 0] as const,
+  },
 } as const;
 
 /** En dessous de ce rapport largeur / hauteur, on prend le cadrage portrait. */
 export const PORTRAIT_RATIO = 0.8;
+
+/** En dessous de cette hauteur d'écran (en pixels CSS), un écran large est un téléphone couché. */
+export const SHORT_HEIGHT = 520;
+
+/** Les trois mises en page de la scène : ordinateur, téléphone debout, téléphone couché. */
+export type ViewMode = "wide" | "portrait" | "short";
+
+export function viewMode(width: number, height: number): ViewMode {
+  if (width / height < PORTRAIT_RATIO) return "portrait";
+  return height < SHORT_HEIGHT ? "short" : "wide";
+}
 
 /** Graine fixe : la comète a toujours la même forme (rendu déterministe). */
 export const SEED = 1729;

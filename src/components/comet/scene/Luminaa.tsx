@@ -80,6 +80,7 @@ export function Luminaa() {
   useSceneLabel(settings.position, settings.label, {
     onClick: () => toggle("luminaa"),
     portraitSide: settings.portraitLabel,
+    shortSide: settings.shortLabel,
   });
 
   const targetIntensity = () => (hovered.current || focus === "luminaa" ? 1.4 : 1);

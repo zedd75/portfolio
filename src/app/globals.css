@@ -455,6 +455,43 @@ body {
   }
 }
 
+/*
+ * Écran bas (téléphone tenu couché) : tout faire tenir sans défiler écraserait la vidéo
+ * (70 px de large mesurés). La fenêtre défile donc, comme sur téléphone en hauteur,
+ * et la vidéo garde toute la largeur de la fenêtre, un peu élargie.
+ */
+@media (max-height: 520px) and (min-width: 641px) {
+  .panel,
+  .panel[data-rich="true"],
+  .panel[data-media="true"] {
+    --panel-w: min(60vw, 36rem);
+    display: block;
+    padding: 1.25rem 1.5rem;
+  }
+
+  .panel .panel__media,
+  .panel[data-rich="true"] .panel__media {
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .panel .panel__player,
+  .panel[data-rich="true"] .panel__player {
+    flex: none;
+    width: 100%;
+    height: auto;
+    max-height: none;
+    aspect-ratio: 16 / 10;
+  }
+
+  .panel__sections {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* Repli sans WebGL ou avant chargement : un halo froid en CSS, jamais un écran vide. */
 .stage__fallback {
   position: absolute;
@@ -519,6 +556,14 @@ body {
 
 .hero__links--projects button {
   white-space: nowrap;
+}
+
+/* Téléphone couché (même seuil que viewMode dans config.ts) : la comète est à droite,
+   la ligne du rôle passe à la ligne plus tôt pour ne pas toucher le nom « SEO/GEO ». */
+@media (max-height: 519.98px) and (min-aspect-ratio: 4/5) {
+  .hero__role {
+    max-width: 24rem;
+  }
 }
 
 .hero__label {

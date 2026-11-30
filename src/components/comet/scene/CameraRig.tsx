@@ -2,10 +2,10 @@
 
 import { useLayoutEffect, useMemo } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
-import { PerspectiveCamera, Vector3 } from "three";
+import { PerspectiveCamera, Vector2, Vector3 } from "three";
 import { useFocus } from "@/components/system/focus";
 import type { ProjectId } from "@/lib/projects";
-import { bodies, camera as cam, PORTRAIT_RATIO } from "../config";
+import { bodies, camera as cam, viewMode } from "../config";
 import { useMotion } from "./motion";
 
 interface Pose {
@@ -37,8 +37,10 @@ export function CameraRig() {
   const { focus } = useFocus();
   const camera = useThree((state) => state.camera);
   const invalidate = useThree((state) => state.invalidate);
-  /* Téléphone tenu en hauteur : autre cadrage (voir camera.portrait dans la config). */
-  const portrait = useThree((state) => state.size.width / state.size.height < PORTRAIT_RATIO);
+  /* Téléphone debout ou couché : autre cadrage (voir camera.portrait et camera.short). */
+  const size = useThree((state) => state.size);
+  const mode = viewMode(size.width, size.height);
+  const portrait = mode === "portrait";
   const view = portrait ? cam.portrait : cam;
   const base = useMemo(() => new Vector3(...view.position), [view]);
   const target = useMemo(() => new Vector3(...view.target), [view]);
@@ -60,10 +62,20 @@ export function CameraRig() {
   );
   const desired = useMemo(() => new Vector3(), []);
   const look = useMemo(() => new Vector3(), []);
+  /* Décalage de l'image en cours (téléphone couché), en fraction de l'écran. */
+  const shiftNow = useMemo(() => new Vector2(), []);
+  const shiftGoal = useMemo(() => new Vector2(), []);
 
   useLayoutEffect(() => {
     if (camera instanceof PerspectiveCamera) {
-      camera.fov = portrait ? cam.portrait.fov : cam.fov;
+      camera.fov = portrait ? cam.portrait.fov : mode === "short" ? cam.short.fov : cam.fov;
+      /* Téléphone couché : l'image est décalée vers la droite et le bas, à côté du texte. */
+      if (mode === "short") {
+        shiftNow.set(...cam.short.shift);
+        camera.setViewOffset(size.width, size.height, -shiftNow.x * size.width, -shiftNow.y * size.height, size.width, size.height);
+      } else {
+        camera.clearViewOffset();
+      }
       camera.updateProjectionMatrix();
     }
     /* En portrait, la caméra penche (voir camera.portrait.up) ; sinon, haut normal. */
@@ -74,7 +86,7 @@ export function CameraRig() {
     camera.lookAt(target);
     /* Image fixe : on redessine une fois avec le nouveau cadrage (rotation de l'écran). */
     invalidate();
-  }, [camera, base, target, look, portrait, invalidate]);
+  }, [camera, base, target, look, shiftNow, portrait, mode, size, invalidate]);
 
   useFrame((state, delta) => {
     if (!motion) return;
@@ -89,6 +101,14 @@ export function CameraRig() {
       from.z + Math.cos(t * 0.043) * cam.drift * 0.8 * sway,
     );
     camera.position.lerp(desired, 1 - Math.exp(-delta * (pose ? 1.5 : 1.2)));
+    /* Téléphone couché : pendant le zoom sur un projet, l'image glisse à gauche, sinon
+       l'objet visé passerait sous la fenêtre (à droite) ; elle repart à droite à la fermeture. */
+    if (mode === "short" && camera instanceof PerspectiveCamera) {
+      if (pose) shiftGoal.set(...cam.short.focusShift);
+      else shiftGoal.set(...cam.short.shift);
+      shiftNow.lerp(shiftGoal, 1 - Math.exp(-delta * 1.8));
+      camera.setViewOffset(size.width, size.height, -shiftNow.x * size.width, -shiftNow.y * size.height, size.width, size.height);
+    }
     look.lerp(pose ? pose.look : target, 1 - Math.exp(-delta * 1.8));
     camera.lookAt(look);
   });

@@ -192,6 +192,17 @@
   font-size: 0.8rem;
 }
 
+/* Écran bas (téléphone couché) : presque pas de marge, la vidéo prend toute la hauteur. */
+@media (max-height: 520px) {
+  .overlay {
+    padding: 0.5rem;
+  }
+
+  .overlayInner {
+    width: min(100%, calc((100svh - 1rem) * 1.6));
+  }
+}
+
 @keyframes appear {
   from {
     opacity: 0;

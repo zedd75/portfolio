@@ -45,8 +45,12 @@ export function ProjectStar({ id }: { id: "seogeo" | "immo" }) {
 
   useEffect(() => () => material.dispose(), [material]);
   useShaderTime(material);
-  /* Sur téléphone, chaque nom a son côté (voir portraitLabel dans la config). */
-  useSceneLabel(settings.position, settings.label, { onClick: () => toggle(id), portraitSide: settings.portraitLabel });
+  /* Sur téléphone, chaque nom a son côté (voir portraitLabel et shortLabel dans la config). */
+  useSceneLabel(settings.position, settings.label, {
+    onClick: () => toggle(id),
+    portraitSide: settings.portraitLabel,
+    shortSide: settings.shortLabel,
+  });
 
   const target = () => (hovered.current || focus === id ? 1.7 : 1);
 

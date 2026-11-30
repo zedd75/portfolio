@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
 import { Vector3 } from "three";
-import { PORTRAIT_RATIO } from "../config";
+import { viewMode } from "../config";
 
 export type PortraitSide = "below" | "above" | "left";
 
@@ -19,6 +19,8 @@ interface SceneLabelOptions {
    * Sans valeur : à droite du point, comme sur ordinateur.
    */
   portraitSide?: PortraitSide;
+  /** Écran bas et large (téléphone couché) : même principe, côté choisi corps par corps. */
+  shortSide?: PortraitSide;
 }
 
 /**
@@ -30,7 +32,7 @@ interface SceneLabelOptions {
 export function useSceneLabel(
   position: readonly [number, number, number],
   text: string,
-  { className = "scene-label", onClick, image, portraitSide }: SceneLabelOptions = {},
+  { className = "scene-label", onClick, image, portraitSide, shortSide }: SceneLabelOptions = {},
 ) {
   const gl = useThree((state) => state.gl);
   const camera = useThree((state) => state.camera);
@@ -41,7 +43,8 @@ export function useSceneLabel(
   const handler = useRef(onClick);
   handler.current = onClick;
   const clickable = Boolean(onClick);
-  const side = size.width / size.height < PORTRAIT_RATIO ? portraitSide : undefined;
+  const mode = viewMode(size.width, size.height);
+  const side = mode === "portrait" ? portraitSide : mode === "short" ? shortSide : undefined;
 
   useEffect(() => {
     const host = gl.domElement.parentElement;
