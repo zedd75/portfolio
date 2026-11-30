@@ -1,5 +1,6 @@
 import { Hero } from "@/components/hero/Hero";
 import { CometStage } from "@/components/comet/CometStage";
+import { Journey } from "@/components/journey/Journey";
 import { FocusProvider } from "@/components/system/focus";
 import { ProjectPanel } from "@/components/system/ProjectPanel";
 import { personJsonLd, serializeJsonLd } from "@/lib/seo/jsonld";
@@ -25,6 +26,7 @@ export default function HomePage() {
             <ProjectPanel id="luminaa" />
           </section>
         </FocusProvider>
+        <Journey />
       </main>
     </>
   );

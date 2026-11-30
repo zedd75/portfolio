@@ -1,0 +1,194 @@
+/* Parcours : une colonne d'introduction qui reste à l'écran, et la ligne de temps dorée. */
+.journey {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 20rem) minmax(0, 40rem);
+  gap: clamp(2rem, 6vw, 7rem);
+  justify-content: center;
+  padding: clamp(5rem, 14vh, 9rem) clamp(1.5rem, 6vw, 6rem) clamp(6rem, 16vh, 10rem);
+  /* Même noir que le bas de la scène : aucune couture entre les deux. */
+  background: var(--space);
+}
+
+.intro {
+  position: sticky;
+  top: 6rem;
+  align-self: start;
+}
+
+.kicker {
+  margin: 0 0 0.9rem;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--brass);
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-serif), serif;
+  font-weight: 400;
+  font-size: clamp(2.6rem, 5vw, 4rem);
+  line-height: 1;
+}
+
+.lead {
+  margin: 1.25rem 0 0;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--ink-dim);
+}
+
+/* La ligne : un fil d'or qui part de la queue de la comète. */
+.track {
+  position: relative;
+  padding-left: 2.25rem;
+}
+
+.line {
+  position: absolute;
+  left: 0.45rem;
+  top: 0.4rem;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(to bottom, rgba(227, 164, 98, 0.95), rgba(201, 158, 76, 0.55) 70%, rgba(201, 158, 76, 0.08));
+  box-shadow: 0 0 12px rgba(227, 164, 98, 0.35);
+  transform-origin: top;
+}
+
+.timeline {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chapter {
+  position: relative;
+  padding-bottom: clamp(2.5rem, 7vh, 4rem);
+}
+
+.chapter:last-child {
+  padding-bottom: 0;
+}
+
+.dot {
+  position: absolute;
+  left: -2.25rem;
+  top: 0.15rem;
+  width: 0.9rem;
+  height: 0.9rem;
+  margin-left: 0.05rem;
+  border-radius: 50%;
+  background: #ffd9a0;
+  box-shadow: 0 0 0 3px rgba(3, 5, 10, 1), 0 0 14px 2px rgba(227, 164, 98, 0.75);
+}
+
+/* Aujourd'hui : un anneau, la suite reste à écrire. */
+.chapter[data-current] .dot {
+  background: var(--space);
+  border: 2px solid #ffd9a0;
+}
+
+.when {
+  margin: 0 0 0.4rem;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--brass);
+}
+
+.chapterTitle {
+  margin: 0 0 0.6rem;
+  font-family: var(--font-serif), serif;
+  font-weight: 400;
+  font-size: clamp(1.6rem, 2.4vw, 2rem);
+  line-height: 1.1;
+}
+
+.text {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--ink-dim);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  margin: 0.9rem 0 0;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.78rem;
+}
+
+.links a {
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(201, 158, 76, 0.5);
+  padding-bottom: 2px;
+  transition: border-color 0.3s;
+}
+
+.links a:hover,
+.links a:focus-visible {
+  border-color: var(--brass);
+}
+
+.links a:focus-visible {
+  outline: 2px solid var(--ice);
+  outline-offset: 4px;
+}
+
+/*
+ * Au défilement (navigateurs qui savent le faire, animations autorisées) :
+ * la ligne se trace et chaque chapitre apparaît en entrant à l'écran.
+ * Sans cela, tout reste affiché normalement.
+ */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .line {
+      animation: draw linear both;
+      animation-timeline: view();
+      /* La pointe de la ligne suit à peu près le milieu de l'écran. */
+      animation-range: cover 12% exit 0%;
+    }
+
+    .chapter {
+      animation: reveal ease-out both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+  }
+}
+
+@keyframes draw {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(1.5rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (max-width: 860px) {
+  .journey {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .intro {
+    position: static;
+  }
+}

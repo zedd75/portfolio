@@ -52,7 +52,8 @@ export const projects: Record<ProjectId, Project> = {
     video: { src: "/videos/cometstudio-demo.mp4", poster: "/videos/cometstudio-poster.jpg" },
     links: [
       { label: "Voir CometStudio", href: "https://comet-studio.vercel.app" },
-      { label: "Un site de démonstration", href: "https://bisbis-templates.vercel.app/?client=bistrot" },
+      /* Le Doric : la gamme Prestige, le modèle le plus abouti. */
+      { label: "Site de démonstration : Le Doric", href: "https://bisbis-templates.vercel.app/?client=doric" },
     ],
   },
   luminaa: {

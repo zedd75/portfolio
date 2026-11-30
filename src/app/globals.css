@@ -29,6 +29,17 @@ body {
   isolation: isolate;
 }
 
+/* Bas de la scène : fondu vers le noir, pour que le parcours prenne le relais sans coupure. */
+.stage::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 30vh;
+  z-index: -1;
+  background: linear-gradient(to bottom, rgba(3, 5, 10, 0), rgba(3, 5, 10, 0.7) 60%, var(--space));
+  pointer-events: none;
+}
+
 .stage__layer {
   position: absolute;
   inset: 0;
