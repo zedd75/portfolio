@@ -1,17 +1,18 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { useReducedMotion } from "@/components/comet/hooks";
 import { projects, type ProjectId } from "@/lib/projects";
 import { useFocus } from "./focus";
+import { VideoPlayer } from "./VideoPlayer";
 
 /**
  * Fenêtre d'un projet, ouverte quand on clique son corps céleste.
  * Toujours présente dans le HTML (lisible par Google), simplement masquée
  * et rendue inerte tant qu'elle est fermée. Échap ou « Fermer » la referme.
- * La vidéo (muette, en boucle) ne se télécharge et ne joue qu'à l'ouverture ;
- * un clic dessus la met en pause, un autre la relance. Avec les animations
- * réduites, elle attend qu'on clique pour démarrer.
+ * La vidéo (muette, en boucle) ne se télécharge et ne joue qu'à l'ouverture,
+ * avec un vrai lecteur : pause, barre de progression, agrandissement (VideoPlayer).
+ * Avec les animations réduites, elle attend qu'on clique pour démarrer.
  */
 export function ProjectPanel({ id }: { id: ProjectId }) {
   const { focus, close } = useFocus();
@@ -19,8 +20,6 @@ export function ProjectPanel({ id }: { id: ProjectId }) {
   const project = projects[id];
   const isOpen = focus === id;
   const panel = useRef<HTMLElement>(null);
-  const video = useRef<HTMLVideoElement>(null);
-  const [paused, setPaused] = useState(true);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -36,25 +35,6 @@ export function ProjectPanel({ id }: { id: ProjectId }) {
       previous?.focus({ preventScroll: true });
     };
   }, [isOpen, close]);
-
-  /* Ouverture : la vidéo repart du début et tourne en boucle. Fermeture : pause. */
-  useEffect(() => {
-    const element = video.current;
-    if (!element) return;
-    if (isOpen && !reducedMotion) {
-      element.currentTime = 0;
-      element.play().catch(() => {});
-    } else {
-      element.pause();
-    }
-  }, [isOpen, reducedMotion]);
-
-  const togglePlay = () => {
-    const element = video.current;
-    if (!element) return;
-    if (element.paused) element.play().catch(() => {});
-    else element.pause();
-  };
 
   return (
     <aside
@@ -93,31 +73,15 @@ export function ProjectPanel({ id }: { id: ProjectId }) {
       {/* Vidéo et faits : empilés, ou côte à côte dans une fenêtre plus fournie. */}
       <div className="panel__media">
         {project.video ? (
-          <button
-            type="button"
-            className="panel__player"
-            data-paused={paused}
-            aria-label={paused ? `Lire la démonstration de ${project.name}` : "Mettre la vidéo en pause"}
-            onClick={togglePlay}
-          >
-            <video
-              ref={video}
-              className="panel__video"
+          <div className="panel__player">
+            <VideoPlayer
               src={project.video.src}
               poster={project.video.poster}
-              muted
-              loop
-              playsInline
-              preload="none"
-              onPlay={() => setPaused(false)}
-              onPause={() => setPaused(true)}
+              title={project.name}
+              active={isOpen}
+              autoPlay={!reducedMotion}
             />
-            <span className="panel__play" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="currentColor">
-                <path d="M7 4.5v15l13-7.5z" />
-              </svg>
-            </span>
-          </button>
+          </div>
         ) : null}
 
         <ul className="panel__facts">
