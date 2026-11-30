@@ -45,7 +45,8 @@ export function ProjectStar({ id }: { id: "seogeo" | "immo" }) {
 
   useEffect(() => () => material.dispose(), [material]);
   useShaderTime(material);
-  useSceneLabel(settings.position, settings.label, { onClick: () => toggle(id) });
+  /* Sur téléphone, l'étoile SEO/GEO est juste à gauche du noyau : son nom passe dessous. */
+  useSceneLabel(settings.position, settings.label, { onClick: () => toggle(id), belowInPortrait: id === "seogeo" });
 
   const target = () => (hovered.current || focus === id ? 1.7 : 1);
 

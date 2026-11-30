@@ -2,10 +2,10 @@
 
 import { useLayoutEffect, useMemo } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
-import { Vector3 } from "three";
+import { PerspectiveCamera, Vector3 } from "three";
 import { useFocus } from "@/components/system/focus";
 import type { ProjectId } from "@/lib/projects";
-import { bodies, camera as cam } from "../config";
+import { bodies, camera as cam, PORTRAIT_RATIO } from "../config";
 import { useMotion } from "./motion";
 
 interface Pose {
@@ -36,20 +36,42 @@ export function CameraRig() {
   const motion = useMotion();
   const { focus } = useFocus();
   const camera = useThree((state) => state.camera);
-  const base = useMemo(() => new Vector3(...cam.position), []);
-  const target = useMemo(() => new Vector3(...cam.target), []);
-  /* Un point de vue rapproché par projet, calculé une fois. */
+  const invalidate = useThree((state) => state.invalidate);
+  /* Téléphone tenu en hauteur : autre cadrage (voir camera.portrait dans la config). */
+  const portrait = useThree((state) => state.size.width / state.size.height < PORTRAIT_RATIO);
+  const view = portrait ? cam.portrait : cam;
+  const base = useMemo(() => new Vector3(...view.position), [view]);
+  const target = useMemo(() => new Vector3(...view.target), [view]);
+  /* Un point de vue rapproché par projet. En portrait, la fenêtre du projet monte
+     du bas de l'écran : l'objet visé est placé dans la moitié haute. */
   const poses = useMemo(
-    () => Object.fromEntries((Object.keys(bodies) as ProjectId[]).map((id) => [id, focusPose(id, base)])) as Record<ProjectId, Pose>,
-    [base],
+    () =>
+      Object.fromEntries(
+        (Object.keys(bodies) as ProjectId[]).map((id) => {
+          const pose = focusPose(id, base);
+          if (portrait) {
+            const center = new Vector3(...bodies[id].position);
+            pose.look = center.add(new Vector3(0, -bodies[id].focus.distance * 0.3, 0));
+          }
+          return [id, pose];
+        }),
+      ) as Record<ProjectId, Pose>,
+    [base, portrait],
   );
   const desired = useMemo(() => new Vector3(), []);
-  const look = useMemo(() => new Vector3(...cam.target), []);
+  const look = useMemo(() => new Vector3(), []);
 
   useLayoutEffect(() => {
+    if (camera instanceof PerspectiveCamera) {
+      camera.fov = portrait ? cam.portrait.fov : cam.fov;
+      camera.updateProjectionMatrix();
+    }
     camera.position.copy(base);
+    look.copy(target);
     camera.lookAt(target);
-  }, [camera, base, target]);
+    /* Image fixe : on redessine une fois avec le nouveau cadrage (rotation de l'écran). */
+    invalidate();
+  }, [camera, base, target, look, portrait, invalidate]);
 
   useFrame((state, delta) => {
     if (!motion) return;

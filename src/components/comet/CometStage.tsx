@@ -4,7 +4,7 @@ import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
 import { Fps } from "./Fps";
 import { useActive, useReducedMotion, whenIdle } from "./hooks";
-import { detectQuality, detectWebGL, prefersStill, STILL_QUALITY, type Quality } from "./quality";
+import { detectQuality, detectWebGL, stillRequested, STILL_QUALITY, type Quality } from "./quality";
 
 /* Three.js (~600 Ko) n'est jamais dans le bundle de la page : chargé à part, côté navigateur. */
 const CometCanvas = dynamic(() => import("./CometCanvas"), { ssr: false });
@@ -15,8 +15,9 @@ const CometCanvas = dynamic(() => import("./CometCanvas"), { ssr: false });
  * 2. quand le navigateur est libre, on charge la 3D ;
  * 3. elle apparaît en fondu, sans décaler la mise en page.
  *
- * Deux modes : animé (ordinateur avec carte graphique), ou image fixe
- * (téléphone, rendu logiciel, animations réduites, machine trop lente).
+ * Deux modes : animé dès que l'appareil le supporte (ordinateur ou téléphone),
+ * ou image fixe quand il ne suit pas (rendu logiciel, animation mesurée trop
+ * lente) ou quand la personne a demandé moins d'animations.
  * L'image fixe est calculée une fois en haute qualité, puis plus rien ne tourne.
  * Décoratif : caché aux lecteurs d'écran (aria-hidden).
  */
@@ -35,7 +36,7 @@ export function CometStage() {
     const webgl = detectWebGL();
     if (webgl === "none") return;
     return whenIdle(() => {
-      if (webgl === "software" || prefersStill()) {
+      if (webgl === "software" || stillRequested()) {
         setStill(true);
         setQuality(STILL_QUALITY);
       } else {

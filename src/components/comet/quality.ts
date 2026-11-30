@@ -1,8 +1,10 @@
 /**
  * Deux modes :
- * 1. animé (ordinateur avec carte graphique) : qualité selon la machine ;
- * 2. image fixe (téléphone, tablette, rendu logiciel, machine trop lente) :
- *    une seule image calculée en haute qualité, puis plus aucun calcul.
+ * 1. animé, pour tout appareil qui le supporte (ordinateur ou téléphone) :
+ *    qualité adaptée à l'appareil ;
+ * 2. image fixe, seulement si l'appareil ne suit pas : pas de carte graphique
+ *    (rendu logiciel), ou animation mesurée trop lente (garde-fou FrameGuard),
+ *    ou animations réduites demandées par la personne.
  * Forçable pour les tests avec ?q=low|medium|high et ?still dans l'adresse.
  */
 export type QualityName = "low" | "medium" | "high";
@@ -41,20 +43,30 @@ function isQualityName(value: string | null): value is QualityName {
   return value === "low" || value === "medium" || value === "high";
 }
 
-/** Téléphone ou tablette : image fixe (batterie, données, chaleur). */
-export function prefersStill(): boolean {
-  if (new URLSearchParams(window.location.search).has("still")) return true;
+/** Image fixe demandée dans l'adresse (?still), pour les tests. */
+export function stillRequested(): boolean {
+  return new URLSearchParams(window.location.search).has("still");
+}
+
+/** Téléphone ou tablette : écran tactile ou petit écran. */
+function isMobile(): boolean {
   const coarsePointer = window.matchMedia("(pointer: coarse)").matches;
   const smallScreen = Math.min(window.screen.width, window.screen.height) < 768;
   return coarsePointer || smallScreen;
 }
 
+/**
+ * Qualité de départ selon l'appareil. Un téléphone démarre plus léger (sa puce
+ * graphique et sa batterie sont plus limitées) ; s'il n'arrive pas à suivre,
+ * la résolution baisse d'elle-même, puis la scène passe en image fixe.
+ */
 export function detectQuality(): Quality {
   const forced = new URLSearchParams(window.location.search).get("q");
   if (isQualityName(forced)) return QUALITIES[forced];
 
   const cores = navigator.hardwareConcurrency ?? 4;
   const memory = (navigator as Navigator & { deviceMemory?: number }).deviceMemory ?? 8;
+  if (isMobile()) return cores >= 6 && memory >= 6 ? QUALITIES.medium : QUALITIES.low;
   if (cores <= 4 || memory <= 4) return QUALITIES.medium;
   return QUALITIES.high;
 }

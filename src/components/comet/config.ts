@@ -157,7 +157,20 @@ export const camera = {
   /** Amplitude de la dérive lente et du léger suivi de la souris. */
   drift: 0.3,
   parallax: 0.25,
+  /**
+   * Écran en hauteur (téléphone) : on recule et on regarde le long de la queue,
+   * qui fuit dans la profondeur. Noyau à droite en haut, les quatre projets à l'écran.
+   * Cadrage calculé pour un écran 390×844, appliqué quand largeur / hauteur < 0,8.
+   */
+  portrait: {
+    fov: 60,
+    position: [4, 1.5, 7] as const,
+    target: [-1, -1.6, 0] as const,
+  },
 } as const;
+
+/** En dessous de ce rapport largeur / hauteur, on prend le cadrage portrait. */
+export const PORTRAIT_RATIO = 0.8;
 
 /** Graine fixe : la comète a toujours la même forme (rendu déterministe). */
 export const SEED = 1729;

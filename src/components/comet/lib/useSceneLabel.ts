@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
 import { Vector3 } from "three";
+import { PORTRAIT_RATIO } from "../config";
 
 interface SceneLabelOptions {
   className?: string;
@@ -10,6 +11,8 @@ interface SceneLabelOptions {
   onClick?: () => void;
   /** Une image (logo) à la place du texte ; le texte reste en texte alternatif. */
   image?: string;
+  /** Écran en hauteur : l'étiquette passe sous le point, centrée (pour ne pas couvrir la comète). */
+  belowInPortrait?: boolean;
 }
 
 /**
@@ -21,7 +24,7 @@ interface SceneLabelOptions {
 export function useSceneLabel(
   position: readonly [number, number, number],
   text: string,
-  { className = "scene-label", onClick, image }: SceneLabelOptions = {},
+  { className = "scene-label", onClick, image, belowInPortrait = false }: SceneLabelOptions = {},
 ) {
   const gl = useThree((state) => state.gl);
   const camera = useThree((state) => state.camera);
@@ -32,12 +35,13 @@ export function useSceneLabel(
   const handler = useRef(onClick);
   handler.current = onClick;
   const clickable = Boolean(onClick);
+  const below = belowInPortrait && size.width / size.height < PORTRAIT_RATIO;
 
   useEffect(() => {
     const host = gl.domElement.parentElement;
     if (!host) return;
     const label = document.createElement("span");
-    label.className = clickable ? `${className} ${className}--action` : className;
+    label.className = [className, clickable && `${className}--action`, below && `${className}--below`].filter(Boolean).join(" ");
     if (image) {
       const img = document.createElement("img");
       img.src = image;
@@ -60,7 +64,7 @@ export function useSceneLabel(
       label.remove();
       element.current = null;
     };
-  }, [gl, text, className, clickable, image]);
+  }, [gl, text, className, clickable, image, below]);
 
   useFrame(() => {
     const label = element.current;
