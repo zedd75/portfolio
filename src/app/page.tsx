@@ -23,6 +23,8 @@ export default function HomePage() {
             <CometStage />
             <Hero />
             <ProjectPanel id="cometstudio" />
+            <ProjectPanel id="seogeo" />
+            <ProjectPanel id="immo" />
             <ProjectPanel id="luminaa" />
           </section>
         </FocusProvider>

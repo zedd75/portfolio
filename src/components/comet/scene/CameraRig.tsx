@@ -38,8 +38,9 @@ export function CameraRig() {
   const camera = useThree((state) => state.camera);
   const base = useMemo(() => new Vector3(...cam.position), []);
   const target = useMemo(() => new Vector3(...cam.target), []);
+  /* Un point de vue rapproché par projet, calculé une fois. */
   const poses = useMemo(
-    () => ({ cometstudio: focusPose("cometstudio", base), luminaa: focusPose("luminaa", base) }),
+    () => Object.fromEntries((Object.keys(bodies) as ProjectId[]).map((id) => [id, focusPose(id, base)])) as Record<ProjectId, Pose>,
     [base],
   );
   const desired = useMemo(() => new Vector3(), []);

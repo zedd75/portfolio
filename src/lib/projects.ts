@@ -3,7 +3,7 @@
  * Règle d'honnêteté : uniquement des faits vérifiés dans les dépôts.
  * Règle business : on montre ce que fait le produit, jamais la stratégie (prix, prospection).
  */
-export type ProjectId = "cometstudio" | "luminaa";
+export type ProjectId = "cometstudio" | "seogeo" | "immo" | "luminaa";
 
 export interface Project {
   id: ProjectId;
@@ -54,6 +54,32 @@ export const projects: Record<ProjectId, Project> = {
       { label: "Voir CometStudio", href: "https://comet-studio.vercel.app" },
       /* Le Doric : la gamme Prestige, le modèle le plus abouti. */
       { label: "Site de démonstration : Le Doric", href: "https://bisbis-templates.vercel.app/?client=doric" },
+    ],
+  },
+  seogeo: {
+    id: "seogeo",
+    name: "Skill-MCP SEO/GEO",
+    status: "Outil interne · skill et MCP",
+    summary: [
+      "Un expert en référencement pour Claude, en deux pièces : un skill (la méthode) et un MCP (les instruments). Il audite les pages d'un site, suit sa visibilité sur Google et vérifie si ChatGPT, Gemini ou Claude le citent.",
+      "Chaque réponse dit ce qui est mesuré, ce qui est estimé, et quoi faire ensuite. Je l'utilise pour CometStudio.",
+    ],
+    facts: ["TypeScript, tests Vitest", "23 outils", "Relié à Google Search Console"],
+    video: null,
+  },
+  immo: {
+    id: "immo",
+    name: "MCP Immo",
+    status: "Open source · publié sur npm",
+    summary: [
+      "Donnez une adresse française à un assistant IA : il retrouve les vraies ventes notariées autour, estime le bien en montrant ses comparables, calcule le rendement locatif et signale le DPE et les risques.",
+      "Tout vient des données publiques de l'État, sans clé d'API.",
+    ],
+    facts: ["TypeScript, tests Vitest", "Licence MIT", "Données DVF, ADEME, Géorisques"],
+    video: null,
+    links: [
+      { label: "Le code sur GitHub", href: "https://github.com/zedd75/mcp-imo" },
+      { label: "Le paquet npm", href: "https://www.npmjs.com/package/mcp-immo-france" },
     ],
   },
   luminaa: {

@@ -106,6 +106,32 @@ export const bodies = {
     /** De près, le noyau à gauche et ses queues qui filent derrière, la fenêtre à droite. */
     focus: { distance: 3.8, look: [1.05, 0.12, -0.2] as const },
   },
+  /*
+   * Les deux MCP : de petites étoiles prises dans la queue dorée, tout près de la comète.
+   * La queue part du noyau vers (-0,93 ; 0,12 ; -0,34) dans le monde : on se place le long.
+   */
+  seogeo: {
+    label: "Skill-MCP SEO/GEO",
+    /* Sous la ligne bleue, dans les fibres dorées (zone choisie par Omar). */
+    position: [-1.99, -0.11, -0.66] as const,
+    radius: 0.016,
+    glowSize: 0.42,
+    core: "#fff6e6",
+    glow: "#f0b866",
+    hitRadius: 0.16,
+    focus: { distance: 1.5, look: [0.42, 0, -0.08] as const },
+  },
+  immo: {
+    label: "MCP Immo",
+    /* Plus loin dans la traînée, côté haut (zone choisie par Omar). */
+    position: [-5.88, 0.25, -2.04] as const,
+    radius: 0.016,
+    glowSize: 0.42,
+    core: "#fff6e6",
+    glow: "#f0b866",
+    hitRadius: 0.16,
+    focus: { distance: 1.5, look: [0.42, 0, -0.08] as const },
+  },
   luminaa: {
     label: "Luminaa",
     position: [-3.35, 1.0, -2.5] as const,

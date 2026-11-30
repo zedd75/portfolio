@@ -69,6 +69,8 @@ body {
   text-transform: uppercase;
   color: var(--brass);
   opacity: 0.85;
+  /* Lisible même posé sur la queue dorée. */
+  text-shadow: 0 0 3px rgba(3, 5, 10, 0.95), 0 0 8px rgba(3, 5, 10, 0.9), 0 0 14px rgba(3, 5, 10, 0.8);
   white-space: nowrap;
   pointer-events: none;
   will-change: transform;
@@ -342,6 +344,17 @@ body {
   flex-direction: column;
   gap: 1.1rem;
   margin: 1.1rem 0 1.3rem;
+}
+
+/* Sans vidéo (les MCP), la fenêtre est plus étroite et le bloc ne réserve aucune hauteur. */
+.panel[data-media="false"] {
+  --panel-w: min(clamp(24rem, 32vw, 34rem), calc(100vw - 2rem));
+}
+
+.panel[data-media="false"] .panel__media {
+  height: auto;
+  min-height: 0;
+  max-height: none;
 }
 
 .panel__media .panel__facts {

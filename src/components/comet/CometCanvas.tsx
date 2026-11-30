@@ -10,6 +10,7 @@ import { Comet } from "./scene/Comet";
 import { DustTrail } from "./scene/DustTrail";
 import { FrameGuard } from "./scene/FrameGuard";
 import { Luminaa } from "./scene/Luminaa";
+import { ProjectStar } from "./scene/ProjectStar";
 import { Effects } from "./scene/Effects";
 import { MotionProvider } from "./scene/motion";
 import { SpaceDust, Starfield } from "./scene/Starfield";
@@ -48,6 +49,8 @@ export default function CometCanvas({ quality, motion, active, onReady, onSlow }
         <SpaceDust count={quality.spaceDust} />
         <Luminaa />
         <Comet quality={quality} />
+        <ProjectStar id="seogeo" />
+        <ProjectStar id="immo" />
         {motion && quality.trail && <DustTrail />}
         {motion && <AdaptiveResolution />}
         {motion && <FrameGuard onSlow={onSlow} />}

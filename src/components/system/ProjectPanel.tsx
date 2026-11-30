@@ -64,6 +64,7 @@ export function ProjectPanel({ id }: { id: ProjectId }) {
       className="panel"
       data-open={isOpen}
       data-rich={Boolean(project.sections)}
+      data-media={Boolean(project.video)}
       aria-labelledby={`${id}-title`}
       aria-hidden={!isOpen}
       inert={!isOpen}
@@ -117,11 +118,7 @@ export function ProjectPanel({ id }: { id: ProjectId }) {
               </svg>
             </span>
           </button>
-        ) : (
-          <div className="panel__video panel__video--empty">
-            <span>Vidéo de démonstration à venir</span>
-          </div>
-        )}
+        ) : null}
 
         <ul className="panel__facts">
           {project.facts.map((fact) => (
