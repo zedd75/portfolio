@@ -77,7 +77,10 @@ export function Luminaa() {
   useShaderTime(materials.glow);
   useShaderTime(materials.surface);
   useShaderTime(materials.corona);
-  useSceneLabel(settings.position, settings.label, { onClick: () => toggle("luminaa") });
+  useSceneLabel(settings.position, settings.label, {
+    onClick: () => toggle("luminaa"),
+    portraitSide: settings.portraitLabel,
+  });
 
   const targetIntensity = () => (hovered.current || focus === "luminaa" ? 1.4 : 1);
   const applyIntensity = (value: number) => all.forEach((material) => setUniform(material, "uIntensity", value));

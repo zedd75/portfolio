@@ -66,6 +66,9 @@ export function CameraRig() {
       camera.fov = portrait ? cam.portrait.fov : cam.fov;
       camera.updateProjectionMatrix();
     }
+    /* En portrait, la caméra penche (voir camera.portrait.up) ; sinon, haut normal. */
+    const [ux, uy, uz] = portrait ? cam.portrait.up : [0, 1, 0];
+    camera.up.set(ux, uy, uz).normalize();
     camera.position.copy(base);
     look.copy(target);
     camera.lookAt(target);

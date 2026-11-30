@@ -114,6 +114,8 @@ export const bodies = {
     label: "Skill-MCP SEO/GEO",
     /* Sous la ligne bleue, dans les fibres dorées (zone choisie par Omar). */
     position: [-1.99, -0.11, -0.66] as const,
+    /** Téléphone : nom à gauche de l'étoile, pour ne pas mordre sur le noyau. */
+    portraitLabel: "left",
     radius: 0.016,
     glowSize: 0.42,
     core: "#fff6e6",
@@ -125,6 +127,8 @@ export const bodies = {
     label: "MCP Immo",
     /* Plus loin dans la traînée, côté haut (zone choisie par Omar). */
     position: [-5.88, 0.25, -2.04] as const,
+    /** Téléphone : nom au-dessus de l'étoile, hors de la ligne bleue. */
+    portraitLabel: "above",
     radius: 0.016,
     glowSize: 0.42,
     core: "#fff6e6",
@@ -135,6 +139,8 @@ export const bodies = {
   luminaa: {
     label: "Luminaa",
     position: [-3.35, 1.0, -2.5] as const,
+    /** Téléphone : nom au-dessus du soleil, loin du logo CometStudio. */
+    portraitLabel: "above",
     /** Un petit soleil : disque visible de près, simple point brillant de loin. */
     radius: 0.075,
     glowSize: 1.5,
@@ -163,9 +169,15 @@ export const camera = {
    * Cadrage calculé pour un écran 390×844, appliqué quand largeur / hauteur < 0,8.
    */
   portrait: {
-    fov: 60,
+    fov: 50,
     position: [4, 1.5, 7] as const,
     target: [-1, -1.6, 0] as const,
+    /**
+     * Haut de la caméra légèrement penché : l'image tourne et la queue monte en
+     * diagonale. Les projets s'étalent alors sur la hauteur de l'écran au lieu
+     * de s'entasser sur une bande étroite.
+     */
+    up: [-0.35, 1, 0] as const,
   },
 } as const;
 

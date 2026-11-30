@@ -5,14 +5,20 @@ import { useFrame, useThree } from "@react-three/fiber";
 import { Vector3 } from "three";
 import { PORTRAIT_RATIO } from "../config";
 
+export type PortraitSide = "below" | "above" | "left";
+
 interface SceneLabelOptions {
   className?: string;
   /** Rend l'étiquette cliquable (même action que le clic sur le corps 3D). */
   onClick?: () => void;
   /** Une image (logo) à la place du texte ; le texte reste en texte alternatif. */
   image?: string;
-  /** Écran en hauteur : l'étiquette passe sous le point, centrée (pour ne pas couvrir la comète). */
-  belowInPortrait?: boolean;
+  /**
+   * Écran en hauteur (téléphone) : côté où placer le nom, choisi corps par corps
+   * pour qu'il tombe dans une zone libre (ni sur le noyau, ni sur un autre nom).
+   * Sans valeur : à droite du point, comme sur ordinateur.
+   */
+  portraitSide?: PortraitSide;
 }
 
 /**
@@ -24,7 +30,7 @@ interface SceneLabelOptions {
 export function useSceneLabel(
   position: readonly [number, number, number],
   text: string,
-  { className = "scene-label", onClick, image, belowInPortrait = false }: SceneLabelOptions = {},
+  { className = "scene-label", onClick, image, portraitSide }: SceneLabelOptions = {},
 ) {
   const gl = useThree((state) => state.gl);
   const camera = useThree((state) => state.camera);
@@ -35,13 +41,13 @@ export function useSceneLabel(
   const handler = useRef(onClick);
   handler.current = onClick;
   const clickable = Boolean(onClick);
-  const below = belowInPortrait && size.width / size.height < PORTRAIT_RATIO;
+  const side = size.width / size.height < PORTRAIT_RATIO ? portraitSide : undefined;
 
   useEffect(() => {
     const host = gl.domElement.parentElement;
     if (!host) return;
     const label = document.createElement("span");
-    label.className = [className, clickable && `${className}--action`, below && `${className}--below`].filter(Boolean).join(" ");
+    label.className = [className, clickable && `${className}--action`, side && `${className}--${side}`].filter(Boolean).join(" ");
     if (image) {
       const img = document.createElement("img");
       img.src = image;
@@ -64,7 +70,7 @@ export function useSceneLabel(
       label.remove();
       element.current = null;
     };
-  }, [gl, text, className, clickable, image, below]);
+  }, [gl, text, className, clickable, image, side]);
 
   useFrame(() => {
     const label = element.current;

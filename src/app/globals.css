@@ -77,9 +77,20 @@ body {
 }
 
 /* Étiquette centrée sous son point (téléphone, quand la droite est occupée par la comète). */
+/* Téléphone : côté du nom choisi corps par corps (portraitLabel dans config.ts). */
 .scene-label--below {
   margin: 0.9rem 0 0;
   translate: -50% 0;
+}
+
+.scene-label--above {
+  margin: -2.2rem 0 0;
+  translate: -50% 0;
+}
+
+.scene-label--left {
+  margin: -0.45rem 0 0 -1.1rem;
+  translate: -100% 0;
 }
 
 /* Étiquette d'un corps cliquable : on peut viser le nom autant que l'étoile. */
