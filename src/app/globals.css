@@ -91,6 +91,32 @@ body {
   pointer-events: none;
 }
 
+/* Mode fixe : l'illustration couvre la scène ; logo et noms sont posés dessus (StillScene). */
+.still-scene {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+/* Téléphone couché : l'accroche est posée sur la queue de la comète ; un voile sombre à gauche
+   garde le texte lisible. */
+.still-scene[data-mode="short"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, rgba(3, 5, 10, 0.78), rgba(3, 5, 10, 0.45) 40%, rgba(3, 5, 10, 0) 62%);
+  pointer-events: none;
+}
+
+.still-scene__image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  max-width: none;
+  user-select: none;
+  pointer-events: none;
+}
+
 /* Étiquette accrochée à un corps 3D (Luminaa…) : texte net, discret, laiton. */
 .scene-label {
   position: absolute;

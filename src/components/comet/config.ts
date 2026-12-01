@@ -246,6 +246,66 @@ export const camera = {
   },
 } as const;
 
+/**
+ * Image fixe (mode sans animation) : deux images faites par Omar avec Astra, une en largeur
+ * (ordinateur, téléphone couché) et une en hauteur (téléphone debout). Le logo et les noms
+ * sont posés par-dessus en HTML, aux emplacements des astres de l'image (coordonnées en pixels
+ * de l'image d'origine). anchor : point de l'image gardé quand l'écran la recadre
+ * (1, 0 = coin haut droit, où est la comète). zoom : agrandissement au-delà du recadrage.
+ * hideBefore : les noms dont l'astre tombe à gauche de cette part de l'écran sont cachés
+ * (ils passeraient sous le texte de l'accroche).
+ */
+export const stills = {
+  wide: {
+    src: "/stills/comete-paysage.webp",
+    width: 2000,
+    height: 1000,
+    anchor: [1, 0] as const,
+    zoom: 1,
+    hideBefore: 0,
+    /** Bas-centre du logo, juste au-dessus du rocher. */
+    logo: [1600, 255] as const,
+    labels: {
+      luminaa: { at: [1007, 100] as const, side: undefined },
+      immo: { at: [635, 198] as const, side: undefined },
+      seogeo: { at: [825, 387] as const, side: undefined },
+    },
+  },
+  /**
+   * Téléphone couché : l'accroche occupe la moitié gauche. Comme la 3D (camera.short), on
+   * agrandit l'image vers la droite pour que la comète et son logo tiennent à côté du texte.
+   */
+  short: {
+    src: "/stills/comete-paysage.webp",
+    width: 2000,
+    height: 1000,
+    anchor: [1, 0.2] as const,
+    zoom: 1.2,
+    /* Le soleil (vers 40 % de la largeur, en haut) reste nommé ; les deux étoiles, sous le texte, non. */
+    hideBefore: 0.38,
+    logo: [1600, 255] as const,
+    labels: {
+      luminaa: { at: [1007, 100] as const, side: undefined },
+      immo: { at: [635, 198] as const, side: undefined },
+      seogeo: { at: [825, 387] as const, side: undefined },
+    },
+  },
+  portrait: {
+    src: "/stills/comete-portrait.webp",
+    width: 1000,
+    height: 2000,
+    anchor: [1, 0] as const,
+    zoom: 1,
+    hideBefore: 0,
+    logo: [800, 470] as const,
+    labels: {
+      luminaa: { at: [275, 238] as const, side: undefined },
+      immo: { at: [242, 442] as const, side: "above" },
+      seogeo: { at: [312, 632] as const, side: "below" },
+    },
+  },
+} as const;
+
 /** En dessous de ce rapport largeur / hauteur, on prend le cadrage portrait. */
 export const PORTRAIT_RATIO = 0.8;
 

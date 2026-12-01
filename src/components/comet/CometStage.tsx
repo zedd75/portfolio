@@ -3,8 +3,9 @@
 import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
 import { Fps } from "./Fps";
+import { StillScene } from "./StillScene";
 import { useActive, useReducedMotion, whenIdle } from "./hooks";
-import { detectQuality, detectWebGL, stillRequested, STILL_QUALITY, type Quality } from "./quality";
+import { detectQuality, detectWebGL, stillRequested, type Quality } from "./quality";
 
 /* Three.js (~600 Ko) n'est jamais dans le bundle de la page : chargé à part, côté navigateur. */
 const CometCanvas = dynamic(() => import("./CometCanvas"), { ssr: false });
@@ -16,9 +17,10 @@ const CometCanvas = dynamic(() => import("./CometCanvas"), { ssr: false });
  * 3. elle apparaît en fondu, sans décaler la mise en page.
  *
  * Deux modes : animé dès que l'appareil le supporte (ordinateur ou téléphone),
- * ou image fixe quand il ne suit pas (rendu logiciel, animation mesurée trop
- * lente) ou quand la personne a demandé moins d'animations.
- * L'image fixe est calculée une fois en haute qualité, puis plus rien ne tourne.
+ * ou image fixe quand il ne suit pas (pas de 3D, rendu logiciel, animation mesurée
+ * trop lente) ou quand la personne a demandé moins d'animations.
+ * L'image fixe est l'illustration d'Omar (StillScene), logo et noms posés dessus :
+ * aucune 3D n'est alors chargée.
  * Décoratif : caché aux lecteurs d'écran (aria-hidden).
  */
 export function CometStage() {
@@ -34,14 +36,9 @@ export function CometStage() {
   useEffect(() => {
     setDebug(new URLSearchParams(window.location.search).has("debug"));
     const webgl = detectWebGL();
-    if (webgl === "none") return;
     return whenIdle(() => {
-      if (webgl === "software" || stillRequested()) {
-        setStill(true);
-        setQuality(STILL_QUALITY);
-      } else {
-        setQuality(detectQuality());
-      }
+      if (webgl !== "hardware" || stillRequested()) setStill(true);
+      else setQuality(detectQuality());
     });
   }, []);
 
@@ -50,18 +47,22 @@ export function CometStage() {
   return (
     <div ref={ref} className="stage__layer" aria-hidden="true">
       <div className="stage__fallback" />
-      {quality && (
+      {fixed ? (
+        <div className="stage__canvas" data-ready={ready}>
+          <StillScene onReady={() => setReady(true)} />
+        </div>
+      ) : quality && (
         <div className="stage__canvas" data-ready={ready}>
           <CometCanvas
-            quality={fixed && !still ? STILL_QUALITY : quality}
-            motion={!fixed}
+            quality={quality}
+            motion
             active={active}
             onReady={() => setReady(true)}
             onSlow={() => setStill(true)}
           />
         </div>
       )}
-      {debug && <Fps quality={quality ? `${quality.name}${fixed ? " · fixe" : ""}` : null} />}
+      {debug && <Fps quality={fixed ? "image fixe" : quality ? quality.name : null} />}
     </div>
   );
 }
