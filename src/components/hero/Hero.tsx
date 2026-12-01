@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ProjectLink } from "@/components/system/ProjectLink";
 import { site } from "@/lib/site";
 
@@ -13,7 +14,8 @@ export function Hero() {
       </h1>
       <p className="hero__role">{site.role}. Disponible immédiatement.</p>
       <nav className="hero__links" aria-label="Contact">
-        <a href={`mailto:${site.links.email}`}>E-mail</a>
+        {/* Une page de contact plutôt qu'un simple lien e-mail : moins de manipulations pour un recruteur. */}
+        <Link href="/contact">Me contacter</Link>
         <a href={site.links.linkedin} rel="me noopener" target="_blank">
           LinkedIn
         </a>

@@ -57,12 +57,87 @@ body {
   opacity: 1;
 }
 
+/*
+ * Écran de chargement : fond de l'espace, logo CometStudio qui se remplit de lumière de bas en
+ * haut (la part allumée = l'avancement réel), nom et pourcentage discrets. Sortie : fondu vers le haut.
+ */
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 1.1rem;
+  background: radial-gradient(ellipse 60% 45% at 50% 45%, rgba(79, 163, 255, 0.07), transparent 70%), var(--space);
+  transition: opacity 0.8s ease, transform 0.9s cubic-bezier(0.7, 0, 0.2, 1);
+}
+
+.loader[data-phase="leaving"] {
+  opacity: 0;
+  transform: translateY(-3%);
+  pointer-events: none;
+}
+
+/* Déjà vu pendant cette visite, ou JavaScript absent : pas d'écran de chargement. */
+.sans-chargement .loader {
+  display: none;
+}
+
+.loader__mark {
+  position: relative;
+  width: clamp(7.5rem, 16vw, 11rem);
+}
+
+.loader__logo {
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+}
+
+.loader__logo--dim {
+  opacity: 0.14;
+}
+
+.loader__logo--lit {
+  position: absolute;
+  inset: 0;
+  filter: drop-shadow(0 0 14px rgba(159, 212, 255, 0.45));
+}
+
+.loader__name {
+  margin: 0.4rem 0 0;
+  font-size: 0.72rem;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+}
+
+.loader__percent {
+  margin: 0;
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.08em;
+  color: var(--brass);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loader {
+    transition: opacity 0.4s ease;
+  }
+
+  .loader[data-phase="leaving"] {
+    transform: none;
+  }
+}
+
 /* Pied de page : un seul lien discret vers les coulisses du site. */
 .site-footer {
   padding: 0 clamp(1.5rem, 6vw, 6rem) 3rem;
   text-align: center;
   background: var(--space);
-  font-family: var(--font-mono), monospace;
+  font-family: var(--font-sans), sans-serif;
   font-size: 0.75rem;
 }
 
@@ -96,6 +171,14 @@ body {
   position: absolute;
   inset: 0;
   overflow: hidden;
+  /* Arrive en fondu, y compris quand elle remplace une animation qui ramait. */
+  animation: still-in 0.9s ease both;
+}
+
+@keyframes still-in {
+  from {
+    opacity: 0;
+  }
 }
 
 /* Téléphone couché : l'accroche est posée sur la queue de la comète ; un voile sombre à gauche
@@ -123,7 +206,7 @@ body {
   top: 0;
   left: 0;
   margin: -0.45rem 0 0 1.1rem;
-  font-family: var(--font-mono), monospace;
+  font-family: var(--font-sans), sans-serif;
   font-size: 0.7rem;
   letter-spacing: 0.22em;
   text-transform: uppercase;
@@ -272,7 +355,7 @@ body {
 
 .panel__status {
   margin: 0 0 0.6rem;
-  font-family: var(--font-mono), monospace;
+  font-family: var(--font-sans), sans-serif;
   font-size: 0.7rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -332,7 +415,7 @@ body {
 
 .panel__section h3 {
   margin: 0 0 0.35rem;
-  font-family: var(--font-mono), monospace;
+  font-family: var(--font-sans), sans-serif;
   font-size: 0.68rem;
   font-weight: 400;
   letter-spacing: 0.14em;
@@ -354,17 +437,46 @@ body {
   gap: 0.75rem 1.25rem;
 }
 
+/* Boutons des fenêtres : pilules arrondies (plus de rectangles), flèche dans une pastille laiton. */
 .panel__link {
-  font: 0.8rem var(--font-mono), monospace;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font: 500 0.88rem var(--font-sans), sans-serif;
+  letter-spacing: 0.01em;
   color: var(--ink);
   text-decoration: none;
-  background: rgba(201, 158, 76, 0.14);
-  border: 1px solid rgba(201, 158, 76, 0.7);
-  padding: 0.5rem 1rem;
-  transition: background 0.3s;
+  padding: 0.4rem 0.45rem 0.4rem 1.15rem;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(201, 158, 76, 0.2), rgba(201, 158, 76, 0.06));
+  border: 1px solid rgba(201, 158, 76, 0.55);
+  box-shadow: inset 0 1px 0 rgba(255, 226, 168, 0.12);
+  transition: background 0.3s, border-color 0.3s, box-shadow 0.3s;
+}
+
+.panel__link span {
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #e3b86a, var(--brass));
+  color: #0b0c12;
+  font-size: 0.85rem;
+  transition: transform 0.3s ease;
 }
 
 .panel__link:hover,
+.panel__link:focus-visible {
+  background: linear-gradient(180deg, rgba(201, 158, 76, 0.32), rgba(201, 158, 76, 0.12));
+  border-color: var(--brass);
+  box-shadow: inset 0 1px 0 rgba(255, 226, 168, 0.2), 0 0 24px rgba(201, 158, 76, 0.18);
+}
+
+.panel__link:hover span {
+  transform: translate(2px, -2px);
+}
+
 .panel__link:focus-visible {
   background: rgba(201, 158, 76, 0.28);
 }
@@ -445,7 +557,7 @@ body {
   margin: 0 0 1.5rem;
   padding: 0;
   list-style: none;
-  font-family: var(--font-mono), monospace;
+  font-family: var(--font-sans), sans-serif;
   font-size: 0.75rem;
   line-height: 1.9;
   color: var(--ink);
@@ -457,16 +569,22 @@ body {
 }
 
 .panel__close {
-  font: 0.8rem var(--font-mono), monospace;
-  color: var(--ink);
-  background: none;
-  border: 1px solid rgba(201, 158, 76, 0.45);
-  padding: 0.5rem 1rem;
+  font: 500 0.88rem var(--font-sans), sans-serif;
+  color: var(--ink-dim);
+  background: rgba(232, 238, 246, 0.03);
+  border: 1px solid rgba(232, 238, 246, 0.16);
+  border-radius: 999px;
+  padding: 0.62rem 1.2rem;
   cursor: pointer;
-  transition: border-color 0.3s;
+  transition: color 0.3s, border-color 0.3s;
 }
 
 .panel__close:hover,
+.panel__close:focus-visible {
+  color: var(--ink);
+  border-color: rgba(201, 158, 76, 0.6);
+}
+
 .panel__close:focus-visible {
   border-color: var(--brass);
 }
@@ -573,7 +691,7 @@ body {
 
 .hero__kicker {
   margin: 0 0 1rem;
-  font-family: var(--font-mono), monospace;
+  font-family: var(--font-sans), sans-serif;
   font-size: 0.75rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -601,7 +719,7 @@ body {
   display: flex;
   gap: 1.5rem;
   margin-top: 1.75rem;
-  font-family: var(--font-mono), monospace;
+  font-family: var(--font-sans), sans-serif;
   font-size: 0.8rem;
 }
 
@@ -670,7 +788,7 @@ body {
   position: fixed;
   top: 0.75rem;
   right: 0.75rem;
-  font: 11px var(--font-mono), monospace;
+  font: 11px var(--font-sans), sans-serif;
   color: var(--ice);
   background: rgba(3, 5, 10, 0.7);
   padding: 4px 8px;

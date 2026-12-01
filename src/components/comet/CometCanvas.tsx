@@ -8,6 +8,7 @@ import type { Quality } from "./quality";
 import { AdaptiveResolution } from "./scene/AdaptiveResolution";
 import { CameraRig } from "./scene/CameraRig";
 import { Comet } from "./scene/Comet";
+import { FluidityProbe } from "./scene/FluidityProbe";
 import { FrameGuard } from "./scene/FrameGuard";
 import { Luminaa } from "./scene/Luminaa";
 import { ProjectStar } from "./scene/ProjectStar";
@@ -24,10 +25,12 @@ export interface CometCanvasProps {
   onReady: () => void;
   /** Appelé si la machine n'arrive pas à tenir une animation fluide. */
   onSlow: () => void;
+  /** Verdict du test de fluidité fait pendant l'écran de chargement. */
+  onProbe: (fluid: boolean, fps: number) => void;
 }
 
 /** Chargé uniquement côté navigateur, après l'affichage du texte. */
-export default function CometCanvas({ quality, motion, active, onReady, onSlow }: CometCanvasProps) {
+export default function CometCanvas({ quality, motion, active, onReady, onSlow, onProbe }: CometCanvasProps) {
   const frameloop = !active ? "never" : motion ? "always" : "demand";
   /*
    * Densité de pixels gardée ici, en simple nombre. Avant, on passait [1, max] : à chaque
@@ -62,6 +65,7 @@ export default function CometCanvas({ quality, motion, active, onReady, onSlow }
         <ProjectStar id="immo" />
         {motion && <AdaptiveResolution dpr={dpr} onLower={setDpr} />}
         {motion && <FrameGuard onSlow={onSlow} />}
+        {motion && <FluidityProbe onResult={onProbe} />}
         <CameraRig />
         {quality.post && <Effects />}
       </MotionProvider>

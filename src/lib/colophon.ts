@@ -29,7 +29,7 @@ export const colophonSections: ColophonSection[] = [
     items: [
       { label: "Site", text: "Next.js 16 et React 19, en TypeScript. Hébergé sur Vercel." },
       { label: "3D", text: "three.js avec React Three Fiber. Les effets de lumière (bloom, grain, vignettage) passent par postprocessing." },
-      { label: "Polices", text: "Instrument Serif pour les titres, Geist et Geist Mono pour le texte." },
+      { label: "Polices", text: "Instrument Serif pour les titres, Instrument Sans pour le texte : deux polices de la même famille." },
       {
         label: "Intelligence artificielle",
         text: "Construit avec Claude Code, que j'utilise depuis juillet 2026. C'est moi qui dirige : je propose les idées, je décide de ce qu'on construit et de ce qu'on corrige, je donne les retours précis jusqu'au rendu voulu. Claude Code écrit le code que je lui demande, et des scripts de contrôle vérifient le résultat. J'ai modélisé le rocher de la comète avec Astra, après plusieurs essais en 3D (comète, soleil de Luminaa, logo).",

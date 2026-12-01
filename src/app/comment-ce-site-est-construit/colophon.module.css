@@ -7,7 +7,7 @@
 
 .back {
   margin: 0 0 3rem;
-  font-family: var(--font-mono), monospace;
+  font-family: var(--font-sans), sans-serif;
   font-size: 0.8rem;
 }
 
@@ -33,7 +33,7 @@
 
 .kicker {
   margin: 0 0 0.9rem;
-  font-family: var(--font-mono), monospace;
+  font-family: var(--font-sans), sans-serif;
   font-size: 0.72rem;
   letter-spacing: 0.2em;
   text-transform: uppercase;
@@ -123,7 +123,7 @@
 
 .note {
   margin: 1.5rem 0 0;
-  font-family: var(--font-mono), monospace;
+  font-family: var(--font-sans), sans-serif;
   font-size: 0.72rem;
   color: var(--ink-dim);
 }

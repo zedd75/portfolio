@@ -112,7 +112,7 @@
 .time {
   flex: none;
   min-width: 2.6rem;
-  font: 0.72rem var(--font-mono), monospace;
+  font: 0.72rem var(--font-sans), sans-serif;
   color: var(--ink);
   text-align: center;
   font-variant-numeric: tabular-nums;
