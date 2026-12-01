@@ -10,7 +10,13 @@ export const metadata: Metadata = {
   description:
     "Les coulisses du portfolio d'Omar Ben Achour : l'idée, les outils (Next.js, three.js, Claude Code), les choix techniques et les difficultés rencontrées.",
   alternates: { canonical: path },
-  openGraph: { url: path, title: "Comment ce site est construit", type: "article" },
+  /* Les réglages d'aperçu de la page remplacent ceux du site : on y remet l'image d'aperçu. */
+  openGraph: {
+    url: path,
+    title: "Comment ce site est construit",
+    type: "article",
+    images: [{ url: "/opengraph-image.jpg", width: 1200, height: 630, alt: "Omar Ben Achour, développeur web, applications et intégration IA" }],
+  },
 };
 
 /** Page rendue côté serveur : tout le texte est dans le HTML (aucune 3D ici). */
