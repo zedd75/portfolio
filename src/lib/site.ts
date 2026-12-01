@@ -20,6 +20,7 @@ export const site = {
     "Omar Ben Achour, développeur web à Saint-Denis. Fondateur de CometStudio, back-office React et Supabase pour les sites de restaurants. Disponible immédiatement.",
   links: {
     email: "omar.benpro@gmail.com",
+    linkedin: "https://www.linkedin.com/in/omarbenachour/",
     github: "https://github.com/zedd75",
   },
   studio: "CometStudio",

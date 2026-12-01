@@ -14,6 +14,9 @@ export function Hero() {
       <p className="hero__role">{site.role}. Disponible immédiatement.</p>
       <nav className="hero__links" aria-label="Contact">
         <a href={`mailto:${site.links.email}`}>E-mail</a>
+        <a href={site.links.linkedin} rel="me noopener" target="_blank">
+          LinkedIn
+        </a>
         <a href={site.links.github} rel="me noopener" target="_blank">
           GitHub
         </a>

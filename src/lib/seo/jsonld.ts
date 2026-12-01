@@ -16,7 +16,7 @@ export function personJsonLd() {
         jobTitle: site.role,
         url: site.url,
         email: `mailto:${site.links.email}`,
-        sameAs: [site.links.github],
+        sameAs: [site.links.linkedin, site.links.github],
         address: {
           "@type": "PostalAddress",
           addressLocality: site.location.city,
