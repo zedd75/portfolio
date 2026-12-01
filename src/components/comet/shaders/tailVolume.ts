@@ -11,6 +11,9 @@ export const tailVolumeVertex = /* glsl */ `
   uniform float uLength;
   uniform float uWidth;
   uniform float uGrowth;
+  uniform float uFlare;
+  uniform float uNeck;
+  uniform float uNeckTaper;
   uniform float uCurve;
   uniform float uAngle;
 
@@ -20,7 +23,11 @@ export const tailVolumeVertex = /* glsl */ `
 
   void main() {
     float d = aUV.x * uLength;
-    float halfWidth = uWidth + d * uGrowth;
+    /* Ouverture : droite si uFlare = 0, sinon de plus en plus rapide (exponentielle) :
+       serrée près du noyau, puis l'éventail s'ouvre franchement vers le bout. */
+    float spread = uFlare > 0.0 ? (exp(uFlare * d) - 1.0) / uFlare : d;
+    /* Départ élargi (uNeck) qui s'affine en s'éloignant du noyau. */
+    float halfWidth = uWidth + spread * uGrowth + uNeck * exp(-d * uNeckTaper);
     float bend = d * d * uCurve;
     vec2 across = vec2(cos(uAngle), sin(uAngle)) * aUV.y * halfWidth;
 

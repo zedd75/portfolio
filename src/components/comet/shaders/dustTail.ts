@@ -14,6 +14,9 @@ export const dustTailVertex = /* glsl */ `
   uniform float uPixelRatio;
   uniform float uCurve;
   uniform float uAlpha;
+  uniform float uStart;
+  uniform float uOpen;
+  uniform float uFlare;
   uniform vec3 uNear;
   uniform vec3 uMid;
   uniform vec3 uFar;
@@ -31,8 +34,10 @@ export const dustTailVertex = /* glsl */ `
 
     float grain = mix(0.55, 1.45, aSeed.z);
     float bend = d * d * uCurve * grain;
-    float spreadY = (aSeed.y - 0.5) * (0.04 + d * 0.22);
-    float spreadZ = (aSeed.w - 0.5) * (0.03 + d * 0.12);
+    /* Départ plus large autour du noyau, puis ouverture exponentielle (comme le voile). */
+    float open = uFlare > 0.0 ? (exp(uFlare * d) - 1.0) / uFlare : d;
+    float spreadY = (aSeed.y - 0.5) * (uStart + open * uOpen);
+    float spreadZ = (aSeed.w - 0.5) * (uStart * 0.75 + open * uOpen * 0.55);
 
     vec3 p = vec3(-d, -bend + spreadY, spreadZ + bend * 0.25);
     vec4 mvPosition = modelViewMatrix * vec4(p, 1.0);

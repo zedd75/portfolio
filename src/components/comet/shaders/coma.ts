@@ -18,6 +18,11 @@ export const comaFragment = /* glsl */ `
   uniform float uIntensity;
   /** Rayon apparent du noyau, dans l'unité du plan (0 = centre, 1 = bord). */
   uniform float uNucleus;
+  /** Raideur du fondu autour du noyau : forte = anneau serré, faible = halo diffus. */
+  uniform float uFalloff;
+  /** Début du creux central, en part du rayon (près de 1 = bord net, plus bas = fondu doux). */
+  uniform float uHollow;
+  uniform float uHug;
 
   varying vec2 vUv;
 
@@ -26,11 +31,13 @@ export const comaFragment = /* glsl */ `
 
     /* Lueur collée au noyau : parfaitement CENTRÉE (distance non déformée).
        Le liseré net est dessiné par le noyau lui-même (effet de Fresnel),
-       qui suit sa vraie silhouette ; ici, seulement un fondu doux. */
+       qui suit sa vraie silhouette ; ici, seulement un fondu doux.
+       Pour un noyau irrégulier (rocher), le fondu est plus large et plus doux :
+       un anneau rond autour d'une forme qui ne l'est pas ferait une « bulle ». */
     float r = length(q) * 2.0;
     float outside = max(r - uNucleus, 0.0);
-    float hollow = smoothstep(uNucleus * 0.8, uNucleus * 1.02, r);
-    float hug = exp(-outside * 11.0) * hollow;
+    float hollow = smoothstep(uNucleus * uHollow, uNucleus * 1.02, r);
+    float hug = exp(-outside * uFalloff) * hollow * uHug;
 
     /* Voile large, lui étiré côté queues (à gauche) : la coma est poussée par le vent solaire. */
     vec2 p = q;

@@ -21,8 +21,8 @@ function dynamicAttribute(array: Float32Array, itemSize: number): BufferAttribut
 }
 
 /**
- * Poussière au survol : la souris laisse un sillage de grains laiton et glace,
- * les deux couleurs des queues. Les grains sont recyclés dans un anneau fixe :
+ * Poussière au survol : la souris laisse des grains laiton et glace (les deux couleurs
+ * des queues) qui tourbillonnent lentement. Les grains sont recyclés dans un anneau fixe :
  * mémoire constante, aucune création d'objet pendant l'animation.
  */
 export function DustTrail() {
@@ -45,6 +45,7 @@ export function DustTrail() {
     () => ({
       uLife: { value: trail.life },
       uSize: { value: trail.size },
+      uBrightness: { value: trail.brightness },
       uGold: { value: new Color(palette.trailGold) },
       uIce: { value: new Color(palette.trailIce) },
     }),
@@ -52,7 +53,7 @@ export function DustTrail() {
   );
 
   const tracker = useRef<{ last: Vector2 | null; cursor: number }>({ last: null, cursor: 0 });
-  const point = useMemo(() => new Vector3(), []);
+  const work = useMemo(() => ({ a: new Vector3(), b: new Vector3(), dir: new Vector3() }), []);
 
   useFrame((state) => {
     const pointer = state.pointer;
@@ -63,10 +64,13 @@ export function DustTrail() {
       return;
     }
 
-    const dx = pointer.x - track.last.x;
-    const dy = pointer.y - track.last.y;
-    const distance = Math.hypot(dx, dy);
+    const distance = Math.hypot(pointer.x - track.last.x, pointer.y - track.last.y);
     if (distance < 0.0008) return;
+
+    /* Trajet de la souris dans la scène, et son sens (les grains partent un peu en arrière). */
+    screenToWorld(track.last.x, track.last.y, camera, trail.depth, work.a);
+    screenToWorld(pointer.x, pointer.y, camera, trail.depth, work.b);
+    work.dir.subVectors(work.b, work.a).normalize();
 
     const origin = geometry.getAttribute("aOrigin") as BufferAttribute;
     const velocity = geometry.getAttribute("aVelocity") as BufferAttribute;
@@ -76,10 +80,19 @@ export function DustTrail() {
 
     for (let i = 0; i < count; i++) {
       const f = (i + 1) / count;
-      screenToWorld(track.last.x + dx * f, track.last.y + dy * f, camera, trail.depth, point);
       const k = track.cursor;
-      origin.setXYZ(k, point.x, point.y, point.z);
-      velocity.setXYZ(k, gaussian(rand) * 0.12 - dx * 0.6, gaussian(rand) * 0.12 + 0.04, gaussian(rand) * 0.08);
+      origin.setXYZ(
+        k,
+        work.a.x + (work.b.x - work.a.x) * f,
+        work.a.y + (work.b.y - work.a.y) * f,
+        work.a.z + (work.b.z - work.a.z) * f,
+      );
+      velocity.setXYZ(
+        k,
+        gaussian(rand) * 0.06 - work.dir.x * 0.08,
+        gaussian(rand) * 0.06 - work.dir.y * 0.08,
+        gaussian(rand) * 0.04 - work.dir.z * 0.08,
+      );
       birth.setXY(k, now - rand() * 0.04, rand());
       track.cursor = (k + 1) % trail.pool;
     }

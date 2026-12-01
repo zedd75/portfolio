@@ -10,6 +10,11 @@ export interface TailVolumeSettings {
   /** Demi-largeur au départ, puis ouverture par unité de longueur. */
   width: number;
   growth: number;
+  /** Ouverture exponentielle (0 = ouverture en ligne droite). */
+  flare: number;
+  /** Largeur ajoutée au départ, qui s'efface le long de la queue (neckTaper). */
+  neck: number;
+  neckTaper: number;
   curve: number;
   /** Finesse des fibres (plus grand = fibres plus fines). */
   fiber: number;
@@ -58,6 +63,9 @@ function TailLayer({ geometry, settings, angle, seed }: { geometry: BufferGeomet
           uLength: { value: settings.length },
           uWidth: { value: settings.width },
           uGrowth: { value: settings.growth },
+          uFlare: { value: settings.flare },
+          uNeck: { value: settings.neck },
+          uNeckTaper: { value: settings.neckTaper },
           uCurve: { value: settings.curve },
           uAngle: { value: angle },
           uFlow: { value: settings.flow },

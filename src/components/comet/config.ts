@@ -24,18 +24,23 @@ export const palette = {
   trailIce: "#bfe4ff",
 } as const;
 
-/** Traînée de poussière qui suit la souris (léger, jamais envahissant). */
+/**
+ * Traînée de poussière qui suit la souris : style « tourbillons » choisi par Omar (01/12),
+ * grains qui tournoient, scintillent et passent du laiton à la glace.
+ */
 export const trail = {
   /** Nombre maximum de grains vivants en même temps (anneau recyclé). */
-  pool: 1400,
+  pool: 4800,
   /** Durée de vie d'un grain, en secondes. */
-  life: 1.8,
+  life: 3.2,
   /** Distance du plan de la traînée devant la caméra. */
   depth: 4.5,
   /** Grains émis par unité de déplacement de la souris (écran normalisé). */
-  density: 140,
-  maxPerFrame: 18,
+  density: 320,
+  maxPerFrame: 30,
   size: 2.6,
+  /** Éclat des grains (1 = version de l'essai ; Omar l'a voulue un peu plus lumineuse). */
+  brightness: 1.3,
 } as const;
 
 /** Repère local de la comète : le Soleil est vers +X, les queues partent vers -X. */
@@ -44,11 +49,39 @@ export const geometry = {
   nucleusRadius: 0.27,
   nucleusShape: [1.03, 0.98, 1] as const,
   nucleusRelief: 0.16,
+  /**
+   * Noyau rocheux (modèle fourni par Omar, allégé par outils/modeles/allege-noyau.mjs).
+   * Sculpté pour être vu de face : il fait toujours face à la caméra et oscille à peine (sway, en
+   * radians), il ne tourne pas sur lui-même. size : demi-largeur dans la scène.
+   * Tant qu'il charge (ou s'il ne charge pas), le noyau dessiné ci-dessus reste affiché.
+   */
+  rock: {
+    url: "/models/noyau-comete.glb",
+    size: 0.36,
+    sway: 0.08,
+    /** Luminosité de l'image du rocher (le bloom ajoute ensuite sa lumière). */
+    exposure: 1,
+    /**
+     * Coma autour du rocher : lueur pleine dont le centre est caché par le rocher (plan reculé de
+     * « behind » derrière lui), donc elle épouse sa silhouette. (Ancien noyau rond : anneau net,
+     * rayon 0,28, falloff 11, hollow 0,8, strength 1.)
+     */
+    coma: { radius: 0.2, falloff: 7, hollow: 0, strength: 0.8, behind: 0.15 },
+  },
   /** Orientation du système : queues légèrement vers le haut-gauche et vers le fond. */
   tilt: [0, -0.35, -0.12] as const,
-  ion: { length: 14, speed: 0.05, size: 2.4 },
+  /**
+   * start : demi-largeur de départ, sur toute la hauteur du rocher (croquis d'Omar) ;
+   * taper : vitesse à laquelle ce départ large s'affine le long de la queue.
+   */
+  ion: { length: 14, speed: 0.05, size: 2.4, start: 0.27, taper: 0.5 },
   /** Les grains de poussière ne sont plus qu'une étincelle : le voile fait la matière. */
-  dust: { length: 10, speed: 0.022, size: 3, curve: 0.015, alpha: 0.13 },
+  /**
+   * start : écart des grains au départ (plus large que le noyau, demande d'Omar) ;
+   * open et flare : ouverture légèrement exponentielle le long de la queue.
+   * Au bout, la largeur reste celle d'avant (environ 2,2) : les étoiles MCP restent dégagées.
+   */
+  dust: { length: 10, speed: 0.022, size: 3, curve: 0.015, alpha: 0.13, start: 0.11, open: 0.124, flare: 0.1 },
   jets: { reach: 0.9, push: 1.6, speed: 0.22, size: 2.2 },
 } as const;
 
@@ -58,6 +91,10 @@ export const volumes = {
     length: 14,
     width: 0.05,
     growth: 0.04,
+    flare: 0,
+    /* Départ large qui s'affine, comme les grains bleus (geometry.ion). */
+    neck: 0.27,
+    neckTaper: 0.5,
     curve: 0,
     fiber: 26,
     stretch: 2.6,
@@ -66,11 +103,18 @@ export const volumes = {
     layers: 2,
     colors: { near: "#e6f4ff", mid: "#6fb6f2", far: "#1d3f86" },
   },
-  /** Panache cuivré : large dès le noyau, qui s'ouvre en éventail de fibres longues. */
+  /**
+   * Panache cuivré : large dès le noyau, qui s'ouvre en éventail de fibres longues.
+   * Départ élargi (0,32 au lieu de 0,24) et ouverture exponentielle (flare) : plus serré
+   * au milieu qu'avant, puis l'éventail s'ouvre vers le bout (environ 2,6 au lieu de 2,4).
+   */
   dust: {
     length: 11,
-    width: 0.24,
-    growth: 0.2,
+    width: 0.32,
+    growth: 0.115,
+    flare: 0.1,
+    neck: 0,
+    neckTaper: 0,
     curve: 0.015,
     fiber: 16,
     stretch: 1.3,

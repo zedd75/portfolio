@@ -9,7 +9,7 @@ import { CometHit } from "./CometHit";
 import { DustTail } from "./DustTail";
 import { IonTail } from "./IonTail";
 import { Jets } from "./Jets";
-import { Nucleus } from "./Nucleus";
+import { RockNucleus } from "./RockNucleus";
 import { DriftDust } from "./Starfield";
 import { TailVolume } from "./TailVolume";
 
@@ -42,7 +42,7 @@ export function Comet({ quality }: { quality: Quality }) {
           seed={SEED + 8}
         />
         <Jets count={quality.jets} />
-        <Nucleus sunDirection={sunDirection} />
+        <RockNucleus sunDirection={sunDirection} />
       </group>
     </group>
   );

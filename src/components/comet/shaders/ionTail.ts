@@ -11,6 +11,8 @@ export const ionTailVertex = /* glsl */ `
   uniform float uLength;
   uniform float uSpeed;
   uniform float uSize;
+  uniform float uStart;
+  uniform float uTaper;
   uniform float uPixelRatio;
   uniform vec3 uCore;
   uniform vec3 uTip;
@@ -27,7 +29,9 @@ export const ionTailVertex = /* glsl */ `
     float d = life * uLength;
 
     float angle = aSeed.y * 6.28318530718;
-    float radius = (0.015 + d * 0.028) * (0.35 + 0.65 * aSeed.w);
+    /* Départ large (toute la hauteur du rocher) qui s'affine vite (uTaper), puis la queue
+       s'élargit à peine en s'éloignant. aSeed.w : place du filament dans la largeur. */
+    float radius = (uStart * exp(-d * uTaper) + 0.015 + d * 0.028) * (0.35 + 0.65 * aSeed.w);
     float kink = sin(d * 0.55 - uTime * 0.9 + aSeed.y * 40.0) * 0.012 * d;
 
     vec3 p = vec3(-d, cos(angle) * radius + kink, sin(angle) * radius);

@@ -11,8 +11,8 @@ export function Coma({ size = 3.2, intensity = 1 }: { size?: number; intensity?:
   const ref = useRef<Mesh>(null);
 
   const material = useMemo(() => {
-    /* Rayon apparent du noyau (forme comprise), ramené à l'unité du plan. */
-    const apparent = shape.nucleusRadius * Math.max(...shape.nucleusShape) * 1.02;
+    /* Autour du rocher : halo réglé dans config (geometry.rock.coma), plus doux qu'autour d'une sphère. */
+    const halo = shape.rock.coma;
     return new ShaderMaterial({
       vertexShader: comaVertex,
       fragmentShader: comaFragment,
@@ -20,11 +20,17 @@ export function Coma({ size = 3.2, intensity = 1 }: { size?: number; intensity?:
         uInner: { value: new Color(palette.comaInner) },
         uOuter: { value: new Color(palette.comaOuter) },
         uIntensity: { value: intensity },
-        uNucleus: { value: (2 * apparent) / size },
+        /* Rayon apparent du noyau, ramené à l'unité du plan. */
+        uNucleus: { value: (2 * halo.radius) / size },
+        uFalloff: { value: halo.falloff },
+        uHollow: { value: halo.hollow },
+        uHug: { value: halo.strength },
       },
       transparent: true,
       depthWrite: false,
-      depthTest: false,
+      /* Le rocher cache la lueur qui passe derrière lui : le halo suit alors sa vraie
+         silhouette, au lieu de dessiner un cercle par-dessus. */
+      depthTest: true,
       blending: AdditiveBlending,
     });
   }, [intensity, size]);
@@ -32,7 +38,11 @@ export function Coma({ size = 3.2, intensity = 1 }: { size?: number; intensity?:
   useEffect(() => () => material.dispose(), [material]);
 
   useFrame(({ camera }) => {
-    ref.current?.quaternion.copy(camera.quaternion);
+    const mesh = ref.current;
+    if (!mesh) return;
+    mesh.quaternion.copy(camera.quaternion);
+    /* Plan reculé juste derrière le rocher (le noyau est à l'origine), pour ne jamais le couper. */
+    mesh.position.copy(camera.position).normalize().multiplyScalar(-shape.rock.coma.behind);
   });
 
   return (
