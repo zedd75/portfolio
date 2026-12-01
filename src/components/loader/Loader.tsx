@@ -12,8 +12,9 @@ const MAX_MS = 7000;
  * Écran de chargement (inspiré de Ciao Kombucha) : le logo CometStudio se remplit de lumière
  * de bas en haut, au rythme du vrai chargement, puis le site apparaît en fondu vers le haut.
  * Il masque le test de fluidité de la 3D : le visiteur ne voit jamais l'animation ramer.
- * Une fois par visite (onglet) : la classe « sans-chargement » posée avant l'affichage
- * (script dans le layout) le cache aux pages suivantes. Sans JavaScript, il est masqué.
+ * À chaque visite, sans mémoire (choix d'Omar, 02/12) : le test est refait à chaque fois, pour
+ * suivre l'appareil en direct (accélération graphique activée ou coupée entre deux visites).
+ * Sans JavaScript, il est masqué.
  */
 export function Loader() {
   const [shown, setShown] = useState(0);
@@ -21,11 +22,6 @@ export function Loader() {
   const value = useRef(0);
 
   useEffect(() => {
-    if (document.documentElement.classList.contains("sans-chargement")) {
-      setPhase("gone");
-      loading.finish();
-      return;
-    }
     const start = performance.now();
     let frame = 0;
     let leaving = false;
@@ -45,11 +41,6 @@ export function Loader() {
       if (!leaving && loading.done && value.current >= 99.5 && now - start >= MIN_MS) {
         leaving = true;
         setPhase("leaving");
-        try {
-          sessionStorage.setItem("chargement-vu", "1");
-        } catch {
-          /* Stockage refusé : l'écran reviendra simplement à la prochaine page. */
-        }
         window.setTimeout(() => setPhase("gone"), 900);
         return;
       }

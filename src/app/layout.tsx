@@ -46,12 +46,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang={site.lang} className={`${sans.variable} ${serif.variable}`} suppressHydrationWarning>
       <head>
-        {/* Avant tout affichage : écran de chargement déjà vu pendant cette visite → on le cache. */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `try{if(sessionStorage.getItem("chargement-vu"))document.documentElement.classList.add("sans-chargement")}catch(e){}`,
-          }}
-        />
         <noscript>
           <style>{`.loader{display:none}`}</style>
         </noscript>

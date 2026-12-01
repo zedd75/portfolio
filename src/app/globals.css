@@ -79,11 +79,6 @@ body {
   pointer-events: none;
 }
 
-/* Déjà vu pendant cette visite, ou JavaScript absent : pas d'écran de chargement. */
-.sans-chargement .loader {
-  display: none;
-}
-
 .loader__mark {
   position: relative;
   width: clamp(7.5rem, 16vw, 11rem);

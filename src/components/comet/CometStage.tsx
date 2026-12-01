@@ -11,34 +11,26 @@ import { detectQuality, detectWebGL, stillRequested, type Quality } from "./qual
 /* Three.js (~600 Ko) n'est jamais dans le bundle de la page : chargé à part, côté navigateur. */
 const CometCanvas = dynamic(() => import("./CometCanvas"), { ssr: false });
 
-/** Mémoire du verdict « image fixe » (cet appareil ne suivait pas), valable quatorze jours. */
-const MEMORY_KEY = "rendu-comete";
-const MEMORY_DAYS = 14;
-
-function rememberedStill(): boolean {
+/**
+ * Anciennes mémoires (verdict « image fixe » gardé 14 jours, écran de chargement déjà vu) :
+ * abandonnées le 02/12, on les efface chez les visiteurs qui les ont encore.
+ */
+function forgetOldMemory() {
   try {
-    const saved = JSON.parse(localStorage.getItem(MEMORY_KEY) ?? "null") as { mode: string; at: number } | null;
-    return saved?.mode === "fixe" && Date.now() - saved.at < MEMORY_DAYS * 86_400_000;
+    localStorage.removeItem("rendu-comete");
+    sessionStorage.removeItem("chargement-vu");
   } catch {
-    return false;
-  }
-}
-
-function rememberStill() {
-  try {
-    localStorage.setItem(MEMORY_KEY, JSON.stringify({ mode: "fixe", at: Date.now() }));
-  } catch {
-    /* Stockage refusé : le test sera refait à la prochaine visite. */
+    /* Stockage inaccessible : rien à effacer. */
   }
 }
 
 /**
  * Décor de l'accueil. Le texte (HTML) est là dès le premier octet ; l'écran de chargement le
  * recouvre le temps de décider comment présenter la scène :
- * 1. pas de vraie carte graphique, animations réduites, ou appareil déjà jugé trop lent
- *    (mémorisé) : l'illustration fixe d'Omar, directement ;
+ * 1. pas de vraie carte graphique, ou animations réduites : l'illustration fixe d'Omar, directement ;
  * 2. sinon la 3D se charge et un test de fluidité tourne, caché par l'écran de chargement :
- *    si l'appareil suit, la 3D est montrée ; sinon, l'illustration fixe (et c'est mémorisé).
+ *    si l'appareil suit, la 3D est montrée ; sinon, l'illustration fixe.
+ * Rien n'est mémorisé : le test est refait à chaque visite, l'appareil peut avoir changé.
  * Si l'animation faiblit plus tard (FrameGuard), l'illustration arrive en fondu par-dessus.
  * Décoratif : caché aux lecteurs d'écran (aria-hidden).
  */
@@ -56,11 +48,12 @@ export function CometStage() {
 
   useEffect(() => {
     loading.expectScene();
+    forgetOldMemory();
     setDebug(new URLSearchParams(window.location.search).has("debug"));
     const webgl = detectWebGL();
     return whenIdle(() => {
       loading.report(30);
-      if (webgl !== "hardware" || stillRequested() || rememberedStill()) setStill(true);
+      if (webgl !== "hardware" || stillRequested()) setStill(true);
       else setQuality(detectQuality());
     });
   }, []);
@@ -79,10 +72,7 @@ export function CometStage() {
     return () => window.clearTimeout(timer);
   }, [still, quality]);
 
-  const toStill = () => {
-    rememberStill();
-    setStill(true);
-  };
+  const toStill = () => setStill(true);
 
   return (
     <div ref={ref} className="stage__layer" aria-hidden="true">
