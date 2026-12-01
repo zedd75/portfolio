@@ -81,7 +81,7 @@ export const colophonSections: ColophonSection[] = [
 export const colophonFigures = {
   measuredOn: "1er décembre 2026",
   items: [
-    { value: "789 Ko", label: "téléchargés à la première visite, 3D, polices et images comprises" },
+    { value: "798 Ko", label: "téléchargés à la première visite, 3D, polices et images comprises" },
     { value: "8 Ko", label: "pour la page elle-même : le texte arrive avant tout le reste" },
     { value: "147 Ko", label: "pour le rocher de la comète, une fois compressé" },
     { value: "8", label: "tailles de téléphone contrôlées automatiquement à chaque changement" },
