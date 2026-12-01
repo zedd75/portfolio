@@ -38,8 +38,11 @@ export function CameraRig() {
   const camera = useThree((state) => state.camera);
   const invalidate = useThree((state) => state.invalidate);
   /* Téléphone debout ou couché : autre cadrage (voir camera.portrait et camera.short). */
-  const size = useThree((state) => state.size);
-  const mode = viewMode(size.width, size.height);
+  /* Largeur et hauteur seulement : l'objet « size » de la scène contient aussi la position de
+     défilement ; s'en servir faisait revenir la caméra au repos à chaque défilement (bug vu par Omar). */
+  const width = useThree((state) => state.size.width);
+  const height = useThree((state) => state.size.height);
+  const mode = viewMode(width, height);
   const portrait = mode === "portrait";
   const view = portrait ? cam.portrait : cam;
   const base = useMemo(() => new Vector3(...view.position), [view]);
@@ -72,7 +75,7 @@ export function CameraRig() {
       /* Téléphone couché : l'image est décalée vers la droite et le bas, à côté du texte. */
       if (mode === "short") {
         shiftNow.set(...cam.short.shift);
-        camera.setViewOffset(size.width, size.height, -shiftNow.x * size.width, -shiftNow.y * size.height, size.width, size.height);
+        camera.setViewOffset(width, height, -shiftNow.x * width, -shiftNow.y * height, width, height);
       } else {
         camera.clearViewOffset();
       }
@@ -86,7 +89,7 @@ export function CameraRig() {
     camera.lookAt(target);
     /* Image fixe : on redessine une fois avec le nouveau cadrage (rotation de l'écran). */
     invalidate();
-  }, [camera, base, target, look, shiftNow, portrait, mode, size, invalidate]);
+  }, [camera, base, target, look, shiftNow, portrait, mode, width, height, invalidate]);
 
   useFrame((state, delta) => {
     if (!motion) return;
@@ -107,7 +110,7 @@ export function CameraRig() {
       if (pose) shiftGoal.set(...cam.short.focusShift);
       else shiftGoal.set(...cam.short.shift);
       shiftNow.lerp(shiftGoal, 1 - Math.exp(-delta * 1.8));
-      camera.setViewOffset(size.width, size.height, -shiftNow.x * size.width, -shiftNow.y * size.height, size.width, size.height);
+      camera.setViewOffset(width, height, -shiftNow.x * width, -shiftNow.y * height, width, height);
     }
     look.lerp(pose ? pose.look : target, 1 - Math.exp(-delta * 1.8));
     camera.lookAt(look);
