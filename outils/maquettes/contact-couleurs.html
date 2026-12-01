@@ -1,0 +1,77 @@
+<!doctype html>
+<!-- Maquette (hors site) : la page « Me contacter » en 3 couleurs d'accent. Choix par l'ancre : #laiton, #or, #bleu. -->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&family=Instrument+Serif&family=Poppins:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root { --space:#03050a; --ink:#e8eef6; --dim:#8a96a8; }
+  .laiton { --c:#c99e4c; --c2:#e3b86a; --rgb:201,158,76; --glow:.0; }
+  .or     { --c:#e2c275; --c2:#f6e2a6; --rgb:226,194,117; --glow:.0; }
+  .bleu   { --c:#7cc4ff; --c2:#cdeaff; --rgb:124,196,255; --glow:.0; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--space); color:var(--ink); font-family:"Instrument Sans",sans-serif; }
+  .tag { position:fixed; top:18px; right:22px; font:500 12px "Poppins"; letter-spacing:.12em; text-transform:uppercase; color:var(--c); border:1px solid rgba(var(--rgb),.4); padding:6px 12px; border-radius:6px; }
+  .page { max-width:68rem; margin:0 auto; padding:5rem 3rem; }
+  .back { margin:0 0 2.5rem; font-size:.85rem; }
+  .back a { color:var(--ink); text-decoration:none; border-bottom:1px solid rgba(var(--rgb),.55); padding-bottom:.2rem; }
+  .kicker { margin:0 0 .9rem; font-size:.72rem; letter-spacing:.2em; text-transform:uppercase; color:var(--c); }
+  .title { margin:0; font:400 4.6rem/1 "Instrument Serif",serif; }
+  .title em { font-style:normal; color:var(--c); }
+  .lead { margin:1.1rem 0 2.5rem; max-width:36rem; font-size:1.05rem; line-height:1.65; color:var(--dim); }
+  .grid { display:grid; grid-template-columns:1.5fr 1fr; gap:1.25rem; align-items:start; }
+  .side { display:grid; gap:1.25rem; }
+  .card { background:rgba(10,13,22,.72); border:1px solid rgba(var(--rgb),.22); border-radius:18px; padding:2rem; }
+  .cardTitle { margin:0 0 1rem; font-size:.72rem; letter-spacing:.2em; text-transform:uppercase; color:var(--c); font-weight:500; }
+  .field { display:grid; gap:.45rem; margin-bottom:1.1rem; }
+  .field label { font-size:.72rem; letter-spacing:.16em; text-transform:uppercase; color:var(--dim); }
+  .field input, .field textarea { font:1rem "Instrument Sans"; color:var(--ink); background:rgba(3,5,10,.6); border:1px solid rgba(232,238,246,.14); border-radius:12px; padding:.8rem .95rem; resize:none; }
+  .field.focus input { border-color:rgba(var(--rgb),.7); box-shadow:0 0 0 3px rgba(var(--rgb),.15); }
+  .submit { display:inline-flex; align-items:center; gap:.6rem; font:600 .95rem "Poppins"; color:#0b0c12; background:linear-gradient(180deg,var(--c2),var(--c)); border:0; border-radius:999px; padding:.8rem 1.5rem; box-shadow:0 8px 28px rgba(var(--rgb),.22); }
+  .lines { margin:0; padding:0; list-style:none; display:grid; gap:.35rem; line-height:1.5; }
+  .lines li:first-child { font-weight:500; }
+  .lines li + li { color:var(--dim); }
+  .dot { display:inline-block; width:8px; height:8px; border-radius:50%; background:var(--c); box-shadow:0 0 10px var(--c); margin-right:.5rem; vertical-align:middle; }
+  .emailRow { display:flex; align-items:center; gap:.6rem; margin-bottom:1rem; }
+  .direct { color:var(--ink); text-decoration:none; border-bottom:1px solid rgba(var(--rgb),.45); padding-bottom:.15rem; }
+  .copy { font:500 .8rem "Poppins"; color:var(--ink); background:rgba(var(--rgb),.14); border:1px solid rgba(var(--rgb),.5); border-radius:999px; padding:.35rem .85rem; }
+  .links { display:grid; gap:.6rem; }
+  .links a { display:flex; justify-content:space-between; align-items:center; color:var(--ink); text-decoration:none; border:1px solid rgba(232,238,246,.14); border-radius:999px; padding:.55rem .6rem .55rem 1.1rem; font:500 .95rem "Poppins"; }
+  .links a i { display:grid; place-items:center; width:28px; height:28px; border-radius:50%; background:rgba(var(--rgb),.16); color:var(--c); font-style:normal; font-size:.8rem; }
+</style>
+</head>
+<body>
+<span class="tag" id="tag"></span>
+<main class="page">
+  <p class="back"><a href="#">← Retour à l'accueil</a></p>
+  <p class="kicker">Contact</p>
+  <h1 class="title">Parlons-en.</h1>
+  <p class="lead">Un poste, une mission ou un projet de site : laissez-moi un message ici, ou écrivez-moi directement.</p>
+  <div class="grid">
+    <form class="card">
+      <div class="field"><label>Nom</label><input placeholder="Votre nom"></div>
+      <div class="field focus"><label>E-mail</label><input value="vous@entreprise.fr"></div>
+      <div class="field"><label>Message</label><textarea rows="5" placeholder="Le poste, la mission ou le projet en quelques lignes."></textarea></div>
+      <button class="submit" type="button">Envoyer <span>→</span></button>
+    </form>
+    <div class="side">
+      <section class="card">
+        <p class="cardTitle">Disponibilité</p>
+        <ul class="lines"><li><span class="dot"></span>Disponible immédiatement</li><li>Saint-Denis, Île-de-France</li></ul>
+      </section>
+      <section class="card">
+        <p class="cardTitle">Directement</p>
+        <div class="emailRow"><a class="direct" href="#">omar.benpro@gmail.com</a><button class="copy" type="button">Copier</button></div>
+        <div class="links"><a href="#">LinkedIn <i>↗</i></a><a href="#">GitHub <i>↗</i></a></div>
+      </section>
+    </div>
+  </div>
+</main>
+<script>
+  const names = { laiton: "Laiton (actuel)", or: "Or champagne", bleu: "Bleu comète" };
+  const theme = location.hash.slice(1) || "laiton";
+  document.body.className = theme;
+  document.getElementById("tag").textContent = names[theme];
+</script>
+</body>
+</html>

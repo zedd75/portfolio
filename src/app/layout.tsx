@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Instrument_Sans, Instrument_Serif } from "next/font/google";
+import { Instrument_Serif, Poppins } from "next/font/google";
 import { TrailLayer } from "@/components/comet/TrailLayer";
 import { Loader } from "@/components/loader/Loader";
 import { site } from "@/lib/site";
@@ -7,10 +7,10 @@ import "./globals.css";
 
 /*
  * Polices auto-hébergées par Next (pas de requête externe, pas de décalage de mise en page).
- * Instrument Sans pour le texte et les boutons, cousine d'Instrument Serif (titres) : un ensemble
- * cohérent. Plus de police à chasse fixe (Geist Mono), jugée « trop vibecodée » par Omar.
+ * Poppins pour le texte et les boutons (choix d'Omar, 02/12), Instrument Serif pour les titres.
+ * Historique : Geist Mono jugée « trop vibecodée », puis Instrument Sans remplacée par Poppins.
  */
-const sans = Instrument_Sans({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
+const sans = Poppins({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-sans", display: "swap" });
 const serif = Instrument_Serif({
   subsets: ["latin"],
   weight: "400",

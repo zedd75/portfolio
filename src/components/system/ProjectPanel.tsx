@@ -5,6 +5,7 @@ import { useReducedMotion } from "@/components/comet/hooks";
 import { projects, type ProjectId } from "@/lib/projects";
 import { useFocus } from "./focus";
 import { VideoPlayer } from "./VideoPlayer";
+import { ArrowIcon } from "@/components/ui/ArrowIcon";
 
 /**
  * Fenêtre d'un projet, ouverte quand on clique son corps céleste.
@@ -94,7 +95,10 @@ export function ProjectPanel({ id }: { id: ProjectId }) {
       <div className="panel__actions">
         {project.links?.map((link) => (
           <a key={link.href} className="panel__link" href={link.href} target="_blank" rel="noopener">
-            {link.label} <span aria-hidden="true">↗</span>
+            {link.label}
+            <span aria-hidden="true">
+              <ArrowIcon />
+            </span>
           </a>
         ))}
         <button type="button" className="panel__close" onClick={close}>

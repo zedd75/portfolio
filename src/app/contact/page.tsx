@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ContactForm } from "@/components/contact/ContactForm";
 import { CopyEmail } from "@/components/contact/CopyEmail";
+import { ArrowIcon } from "@/components/ui/ArrowIcon";
 import styles from "@/components/contact/Contact.module.css";
 import { contactAvailability, contactIntro } from "@/lib/contact";
 import { site } from "@/lib/site";
@@ -54,10 +55,14 @@ export default function ContactPage() {
             <CopyEmail />
             <div className={styles.links}>
               <a href={site.links.linkedin} target="_blank" rel="me noopener">
-                LinkedIn <span aria-hidden="true">↗</span>
+                LinkedIn <span aria-hidden="true">
+                  <ArrowIcon />
+                </span>
               </a>
               <a href={site.links.github} target="_blank" rel="me noopener">
-                GitHub <span aria-hidden="true">↗</span>
+                GitHub <span aria-hidden="true">
+                  <ArrowIcon />
+                </span>
               </a>
             </div>
           </section>

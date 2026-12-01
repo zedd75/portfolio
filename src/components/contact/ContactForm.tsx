@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import { contactEndpoint } from "@/lib/contact";
+import { ArrowIcon } from "@/components/ui/ArrowIcon";
 import { site } from "@/lib/site";
 import styles from "./Contact.module.css";
 
@@ -9,7 +10,7 @@ type Status = "idle" | "sending" | "sent" | "error";
 
 /**
  * Formulaire court (nom, e-mail, message) : le plus simple possible pour un recruteur.
- * Envoi par FormSubmit (voir lib/contact.ts). En cas d'échec, l'adresse e-mail s'affiche pour
+ * Envoi par FormSubmit (voir lib/contact.ts), testé et reçu complet le 01/12. En cas d'échec, l'adresse e-mail s'affiche pour
  * écrire directement ; sans service configuré, « Envoyer » ouvre la messagerie du visiteur.
  */
 export function ContactForm() {
@@ -78,7 +79,10 @@ export function ContactForm() {
       <input type="text" name="_honey" className={styles.honey} tabIndex={-1} autoComplete="off" aria-hidden="true" />
       <div className={styles.actions}>
         <button type="submit" className={styles.submit} disabled={status === "sending"}>
-          {status === "sending" ? "Envoi…" : "Envoyer"} <span aria-hidden="true">→</span>
+          {status === "sending" ? "Envoi…" : "Envoyer"}
+          <span aria-hidden="true">
+            <ArrowIcon direction="right" />
+          </span>
         </button>
         {status === "error" && (
           <p className={styles.error} role="alert">
