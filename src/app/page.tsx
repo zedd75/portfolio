@@ -2,6 +2,7 @@ import { Hero } from "@/components/hero/Hero";
 import { CometStage } from "@/components/comet/CometStage";
 import { Journey } from "@/components/journey/Journey";
 import { FocusProvider } from "@/components/system/focus";
+import Link from "next/link";
 import { ProjectPanel } from "@/components/system/ProjectPanel";
 import { personJsonLd, serializeJsonLd } from "@/lib/seo/jsonld";
 
@@ -30,6 +31,9 @@ export default function HomePage() {
         </FocusProvider>
         <Journey />
       </main>
+      <footer className="site-footer">
+        <Link href="/comment-ce-site-est-construit">Comment ce site est construit</Link>
+      </footer>
     </>
   );
 }

@@ -57,6 +57,40 @@ body {
   opacity: 1;
 }
 
+/* Pied de page : un seul lien discret vers les coulisses du site. */
+.site-footer {
+  padding: 0 clamp(1.5rem, 6vw, 6rem) 3rem;
+  text-align: center;
+  background: var(--space);
+  font-family: var(--font-mono), monospace;
+  font-size: 0.75rem;
+}
+
+.site-footer a {
+  color: var(--ink-dim);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(201, 158, 76, 0.35);
+  padding-bottom: 0.2rem;
+  transition: color 0.2s;
+}
+
+.site-footer a:hover {
+  color: var(--brass);
+}
+
+.site-footer a:focus-visible {
+  outline: 2px solid var(--ice);
+  outline-offset: 4px;
+}
+
+/* Traînée du curseur : couche fixe sur toute la fenêtre, transparente, qui laisse passer les clics. */
+.trail-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+}
+
 /* Étiquette accrochée à un corps 3D (Luminaa…) : texte net, discret, laiton. */
 .scene-label {
   position: absolute;

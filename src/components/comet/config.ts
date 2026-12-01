@@ -38,9 +38,14 @@ export const trail = {
   /** Grains émis par unité de déplacement de la souris (écran normalisé). */
   density: 320,
   maxPerFrame: 30,
-  size: 2.6,
-  /** Éclat des grains (1 = version de l'essai ; Omar l'a voulue un peu plus lumineuse). */
-  brightness: 1.3,
+  /* Un peu plus gros que dans la scène : sans le bloom, les grains paraissaient plus fins. */
+  size: 3,
+  /**
+   * Éclat des grains. Omar a gardé la luminosité de l'essai (dessinée dans la scène, avec le
+   * bloom). La traînée est maintenant sur sa propre couche, sans bloom : cette valeur compense
+   * pour retrouver le même rendu à l'œil.
+   */
+  brightness: 1.8,
 } as const;
 
 /** Repère local de la comète : le Soleil est vers +X, les queues partent vers -X. */

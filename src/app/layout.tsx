@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
+import { TrailLayer } from "@/components/comet/TrailLayer";
 import { site } from "@/lib/site";
 import "./globals.css";
 
@@ -40,7 +41,11 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang={site.lang} className={`${sans.variable} ${mono.variable} ${serif.variable}`}>
-      <body>{children}</body>
+      <body>
+        {children}
+        {/* Traînée du curseur : sur tout le site, au-dessus de tout, sans capter les clics. */}
+        <TrailLayer />
+      </body>
     </html>
   );
 }

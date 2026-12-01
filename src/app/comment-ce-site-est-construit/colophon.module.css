@@ -1,0 +1,129 @@
+/* Page « Comment ce site est construit » : une colonne de lecture, même ton que le parcours. */
+.page {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: clamp(3rem, 10vh, 6rem) clamp(1.5rem, 6vw, 3rem) clamp(4rem, 12vh, 7rem);
+}
+
+.back {
+  margin: 0 0 3rem;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.8rem;
+}
+
+.back:last-child {
+  margin: 4rem 0 0;
+}
+
+.back a {
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(201, 158, 76, 0.55);
+  padding-bottom: 0.2rem;
+}
+
+.back a:hover {
+  color: var(--brass);
+}
+
+.back a:focus-visible {
+  outline: 2px solid var(--ice);
+  outline-offset: 4px;
+}
+
+.kicker {
+  margin: 0 0 0.9rem;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--brass);
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-serif), serif;
+  font-weight: 400;
+  font-size: clamp(2.6rem, 6vw, 4.2rem);
+  line-height: 1.02;
+}
+
+.lead {
+  margin: 1.4rem 0 0;
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: var(--ink-dim);
+}
+
+.section {
+  margin-top: clamp(3rem, 8vh, 4.5rem);
+  padding-top: 2rem;
+  border-top: 1px solid rgba(201, 158, 76, 0.18);
+}
+
+.sectionTitle {
+  margin: 0 0 1.25rem;
+  font-family: var(--font-serif), serif;
+  font-weight: 400;
+  font-size: clamp(1.7rem, 3.4vw, 2.2rem);
+  line-height: 1.1;
+}
+
+.text {
+  margin: 0 0 1rem;
+  line-height: 1.75;
+  color: var(--ink-dim);
+}
+
+.items {
+  margin: 0;
+  display: grid;
+  gap: 1.4rem;
+}
+
+.item dt {
+  margin: 0 0 0.35rem;
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.item dd {
+  margin: 0;
+  line-height: 1.7;
+  color: var(--ink-dim);
+}
+
+.figures {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: 1.5rem;
+}
+
+.figures li {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.figures strong {
+  font-family: var(--font-serif), serif;
+  font-weight: 400;
+  font-size: 2.2rem;
+  line-height: 1;
+  color: var(--brass);
+}
+
+.figures span {
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--ink-dim);
+}
+
+.note {
+  margin: 1.5rem 0 0;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.72rem;
+  color: var(--ink-dim);
+}

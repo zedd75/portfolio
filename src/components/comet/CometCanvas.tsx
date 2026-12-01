@@ -1,5 +1,6 @@
 "use client";
 
+import { useCallback, useEffect, useState } from "react";
 import { Canvas } from "@react-three/fiber";
 import { Color } from "three";
 import { camera, palette } from "./config";
@@ -7,7 +8,6 @@ import type { Quality } from "./quality";
 import { AdaptiveResolution } from "./scene/AdaptiveResolution";
 import { CameraRig } from "./scene/CameraRig";
 import { Comet } from "./scene/Comet";
-import { DustTrail } from "./scene/DustTrail";
 import { FrameGuard } from "./scene/FrameGuard";
 import { Luminaa } from "./scene/Luminaa";
 import { ProjectStar } from "./scene/ProjectStar";
@@ -29,10 +29,19 @@ export interface CometCanvasProps {
 /** Chargé uniquement côté navigateur, après l'affichage du texte. */
 export default function CometCanvas({ quality, motion, active, onReady, onSlow }: CometCanvasProps) {
   const frameloop = !active ? "never" : motion ? "always" : "demand";
+  /*
+   * Densité de pixels gardée ici, en simple nombre. Avant, on passait [1, max] : à chaque
+   * ouverture ou fermeture d'une fenêtre, la scène se remettait à la densité maximale, puis
+   * AdaptiveResolution la rabaissait. Chaque changement reconstruit toute l'image : c'étaient
+   * les saccades vues par Omar en cliquant « Fermer ». Maintenant, une baisse est définitive.
+   */
+  const startDpr = useCallback(() => Math.min(Math.max(window.devicePixelRatio || 1, 1), quality.dpr), [quality.dpr]);
+  const [dpr, setDpr] = useState(startDpr);
+  useEffect(() => setDpr(startDpr()), [startDpr]);
 
   return (
     <Canvas
-      dpr={[1, quality.dpr]}
+      dpr={dpr}
       frameloop={frameloop}
       gl={{ antialias: false, alpha: false, stencil: false, powerPreference: "high-performance" }}
       camera={{ fov: camera.fov, near: 0.1, far: 500, position: [...camera.position] }}
@@ -51,8 +60,7 @@ export default function CometCanvas({ quality, motion, active, onReady, onSlow }
         <Comet quality={quality} />
         <ProjectStar id="seogeo" />
         <ProjectStar id="immo" />
-        {motion && quality.trail && <DustTrail />}
-        {motion && <AdaptiveResolution />}
+        {motion && <AdaptiveResolution dpr={dpr} onLower={setDpr} />}
         {motion && <FrameGuard onSlow={onSlow} />}
         <CameraRig />
         {quality.post && <Effects />}

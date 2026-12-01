@@ -1,17 +1,28 @@
 "use client";
 
 import { useRef } from "react";
-import { useFrame, useThree } from "@react-three/fiber";
+import { useFrame } from "@react-three/fiber";
 
 /**
  * Résolution adaptative : si la scène passe sous `target` images/seconde,
  * on baisse la densité de pixels par paliers (invisible à l'œil, ou presque)
  * plutôt que de laisser l'animation saccader. Jamais en dessous de `min`.
  * Le passage en image fixe (FrameGuard) reste le dernier recours.
+ * La densité est tenue par le parent (CometCanvas) : une baisse n'est jamais annulée.
  */
-export function AdaptiveResolution({ target = 52, min = 0.75, window: windowSeconds = 1.5 }: { target?: number; min?: number; window?: number }) {
-  const setDpr = useThree((state) => state.setDpr);
-  const dpr = useThree((state) => state.viewport.dpr);
+export function AdaptiveResolution({
+  dpr,
+  onLower,
+  target = 52,
+  min = 0.75,
+  window: windowSeconds = 1.5,
+}: {
+  dpr: number;
+  onLower: (next: number) => void;
+  target?: number;
+  min?: number;
+  window?: number;
+}) {
   const sample = useRef({ frames: 0, elapsed: 0, warmup: 2 });
 
   useFrame((_, delta) => {
@@ -30,7 +41,7 @@ export function AdaptiveResolution({ target = 52, min = 0.75, window: windowSeco
     s.frames = 0;
     s.elapsed = 0;
     if (fps < target && dpr > min) {
-      setDpr(Math.max(min, Math.round(dpr * 0.85 * 100) / 100));
+      onLower(Math.max(min, Math.round(dpr * 0.85 * 100) / 100));
       s.warmup = 0.5;
     }
   });
