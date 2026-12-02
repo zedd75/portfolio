@@ -1,0 +1,50 @@
+<!doctype html>
+<!-- Maquette (hors site) : 4 icônes d'onglet, vues en grand, en vrai taille et dans un onglet. -->
+<html lang="fr"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Poppins:wght@400;500&display=swap" rel="stylesheet">
+<style>
+ body{margin:0;background:#03050a;color:#e8eef6;font-family:Poppins,sans-serif;padding:40px 48px;width:1600px;box-sizing:border-box}
+ h1{font:400 40px "Instrument Serif",serif;margin:0 0 6px} .sub{color:#8a96a8;margin:0 0 28px;font-size:14px}
+ .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+ .card{background:#070910;border:1px solid rgba(201,158,76,.25);border-radius:14px;padding:22px}
+ .card h2{font:400 26px "Instrument Serif",serif;margin:0 0 4px} .card p{color:#8a96a8;font-size:12.5px;line-height:1.5;margin:0 0 18px;min-height:56px}
+ .big{width:140px;height:140px;border-radius:30px;overflow:hidden;border:1px solid rgba(255,255,255,.08);box-shadow:0 10px 30px rgba(0,0,0,.5)}
+ .row{display:flex;align-items:flex-end;gap:18px;margin-top:18px}
+ .row small{display:block;color:#8a96a8;font-size:10px;text-align:center;margin-top:4px}
+ .tabbar{margin-top:20px;background:#202124;border-radius:10px 10px 0 0;padding:8px 8px 0}
+ .tab{display:flex;align-items:center;gap:8px;background:#35363a;border-radius:8px 8px 0 0;padding:8px 12px;width:200px;font:12px "Segoe UI",sans-serif;color:#e8eaed}
+ .tab span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .tabbar.light{background:#dee1e6}.tabbar.light .tab{background:#fff;color:#202124}
+ svg{display:block}
+</style></head><body>
+<h1>Icône d'onglet : 4 propositions</h1>
+<p class="sub">En grand (écran d'accueil de l'iPhone), en vraie taille (32 et 16 pixels), puis dans un onglet Chrome sombre et clair.</p>
+<div class="grid" id="grid"></div>
+<script>
+const CRO="M 150.5 236.5 C 140.75 225.5 127 219.25 111.5 219.25 C 81 219.25 57 243.75 57 273.75 C 57 304 81.25 328.25 111.75 328.25 C 127.5 328.25 141.5 321.75 150.75 310.75 L 149.25 309.25 C 140 317 128.5 321.25 117 321.25 C 91.25 321.25 71.75 300.25 71.75 274 C 71.75 247.5 91.5 226.5 117 226.5 C 129 226.5 140.5 230.75 149 238.5 Z", COM="M 101 294.25 C 108.25 290.5 116 283.5 123 276.5 C 160 265.25 204.25 251.25 244 238.75 C 217.75 249 181 261.75 157.25 273.25 C 144.75 279 136.25 286 127 290.75 C 122.75 291 119.5 289.75 116.75 290.25 C 111.75 290.75 106.25 292.5 101 294.25 Z", TRA="M 139.75 285 C 147.75 279.5 154.75 276.25 164.25 272.75 C 180 266.5 199.5 259.5 215.75 254.5 C 194 263.75 163 275.25 139.75 285 Z";
+const bg = (inner, fill="#0c1120") => `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><defs>
+  <radialGradient id="h" cx="72%" cy="66%" r="60%"><stop offset="0" stop-color="#1b3a5c" stop-opacity=".55"/><stop offset="1" stop-color="#0c1120" stop-opacity="0"/></radialGradient>
+  <linearGradient id="queue" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7cc4ff" stop-opacity="0"/><stop offset=".7" stop-color="#7cc4ff" stop-opacity=".75"/><stop offset="1" stop-color="#e8f6ff"/></linearGradient>
+  <radialGradient id="tete"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#cdeaff"/><stop offset="1" stop-color="#7cc4ff" stop-opacity="0"/></radialGradient>
+  <linearGradient id="laiton" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e3b86a"/><stop offset="1" stop-color="#c99e4c"/></linearGradient>
+ </defs><rect width="100" height="100" fill="${fill}"/><rect width="100" height="100" fill="url(#h)"/>${inner}</svg>`;
+const designs = [
+ { name:"1. Symbole CometStudio", note:"Le logo complet (croissant et comète) en blanc. Fidèle à la marque, mais fin aux toutes petites tailles.",
+   svg: bg(`<g transform="translate(6 22) scale(0.47) translate(-57 -219)" fill="#fff"><path d="${CRO}"/><path d="${COM}"/><path d="${TRA}"/></g>`) },
+ { name:"2. Croissant et laiton", note:"Le croissant du logo seul, plus gros, avec un point laiton pour la comète. Lisible même à 16 pixels.",
+   svg: bg(`<g transform="translate(14 13) scale(0.68) translate(-57 -219)" fill="#fff"><path d="${CRO}"/></g><circle cx="58" cy="57" r="9" fill="url(#laiton)"/>`) },
+ { name:"3. Monogramme OB", note:"Tes initiales dans la police des titres du site, ivoire, avec un trait laiton. Personnel, sobre, classique.",
+   svg: bg(`<text x="50" y="66" text-anchor="middle" font-family="Instrument Serif" font-size="52" fill="#f1ece2" letter-spacing="-1">OB</text><rect x="30" y="74" width="40" height="2.4" rx="1.2" fill="url(#laiton)"/>`) },
+ { name:"4. Comète bleue", note:"Une comète dessinée comme celle de l'accueil : tête lumineuse et queue bleue. Le rappel le plus direct de la 3D.",
+   svg: bg(`<path d="M10 22 L70 64 L64 72 Z" fill="url(#queue)" opacity=".9"/><path d="M18 40 L68 66 L66 70 Z" fill="#c99e4c" opacity=".45"/><circle cx="70" cy="68" r="16" fill="url(#tete)"/><circle cx="70" cy="68" r="6.5" fill="#fff"/>`) },
+];
+const grid = document.getElementById("grid");
+for (const d of designs) {
+  const ico = (s, r) => `<div style="width:${s}px;height:${s}px;border-radius:${r}px;overflow:hidden">${d.svg}</div>`;
+  grid.insertAdjacentHTML("beforeend", `<div class="card"><h2>${d.name}</h2><p>${d.note}</p>
+   <div class="big">${d.svg}</div>
+   <div class="row"><div>${ico(32,6)}<small>32 px</small></div><div>${ico(16,3)}<small>16 px</small></div></div>
+   <div class="tabbar"><div class="tab">${ico(16,3)}<span>Omar Ben Achour — Développeur web</span></div></div>
+   <div class="tabbar light"><div class="tab">${ico(16,3)}<span>Omar Ben Achour — Développeur web</span></div></div></div>`);
+}
+</script></body></html>
