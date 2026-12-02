@@ -195,6 +195,93 @@ body {
   pointer-events: none;
 }
 
+/*
+ * Étoile dessinée par le site en mode fixe (StillStar) : la même croix dorée que celles de
+ * l'illustration (cœur blanc, halo, rayons fins, reflets en diagonale). --k = agrandissement de
+ * l'image : l'étoile grandit et rétrécit avec elle. Mélange « screen » : elle ajoute de la
+ * lumière à l'image, comme une étoile peinte.
+ */
+.still-star {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: calc(90px * var(--k));
+  height: calc(90px * var(--k));
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 165, 60, 0.42), rgba(255, 140, 40, 0.12) 45%, transparent 70%);
+  mix-blend-mode: screen;
+  pointer-events: auto;
+  cursor: pointer;
+  transition: filter 0.3s;
+}
+
+.still-star:hover {
+  filter: brightness(1.35);
+}
+
+.still-star::before,
+.still-star::after,
+.still-star__glints::before,
+.still-star__glints::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  pointer-events: none;
+}
+
+/* Rayon vertical. */
+.still-star::before {
+  width: max(1px, calc(1.6px * var(--k)));
+  height: calc(104px * var(--k));
+  background: linear-gradient(to bottom, transparent, rgba(255, 214, 150, 0.95) 50%, transparent);
+}
+
+/* Rayon horizontal. */
+.still-star::after {
+  width: calc(118px * var(--k));
+  height: max(1px, calc(1.6px * var(--k)));
+  background: linear-gradient(to right, transparent, rgba(255, 214, 150, 0.95) 50%, transparent);
+}
+
+/* Reflets en diagonale, plus courts et plus pâles. */
+.still-star__glints,
+.still-star__core {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* Cœur blanc, posé par-dessus les rayons. */
+.still-star__core {
+  z-index: 1;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    #fff calc(1.8px * var(--k)),
+    #ffe0a0 calc(3.4px * var(--k)),
+    rgba(255, 170, 60, 0.55) calc(5px * var(--k)),
+    transparent calc(8px * var(--k))
+  );
+}
+
+.still-star__glints::before,
+.still-star__glints::after {
+  width: max(1px, calc(1.2px * var(--k)));
+  height: calc(44px * var(--k));
+  background: linear-gradient(to bottom, transparent, rgba(255, 200, 130, 0.5) 50%, transparent);
+}
+
+.still-star__glints::before {
+  rotate: 45deg;
+}
+
+.still-star__glints::after {
+  rotate: -45deg;
+}
+
 /* Étiquette accrochée à un corps 3D (Luminaa…) : texte net, discret, laiton. */
 .scene-label {
   position: absolute;

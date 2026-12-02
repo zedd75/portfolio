@@ -252,6 +252,8 @@ export const camera = {
  * sont posés par-dessus en HTML, aux emplacements des astres de l'image (coordonnées en pixels
  * de l'image d'origine). anchor : point de l'image gardé quand l'écran la recadre
  * (1, 0 = coin haut droit, où est la comète). zoom : agrandissement au-delà du recadrage.
+ * star : étoile dessinée par le site (StillStar) au lieu d'être peinte dans l'image ; elle a été
+ * effacée de l'illustration (outils/images/image-fixe.mjs), on peut donc la placer où l'on veut.
  * hideBefore : les noms dont l'astre tombe à gauche de cette part de l'écran sont cachés
  * (ils passeraient sous le texte de l'accroche).
  */
@@ -268,7 +270,9 @@ export const stills = {
     labels: {
       luminaa: { at: [1007, 100] as const, side: undefined },
       immo: { at: [635, 198] as const, side: undefined },
-      seogeo: { at: [825, 387] as const, side: undefined },
+      /* Étoile retirée de la queue dorée (elle et son nom s'y perdaient), dessinée par le site sous
+         la comète, juste au-dessus du fondu noir du bas de l'écran (choix d'Omar, 02/12). */
+      seogeo: { at: [1480, 640] as const, side: undefined, star: true },
     },
   },
   /**
@@ -281,13 +285,14 @@ export const stills = {
     height: 1000,
     anchor: [1, 0.2] as const,
     zoom: 1.2,
-    /* Le soleil (vers 40 % de la largeur, en haut) reste nommé ; les deux étoiles, sous le texte, non. */
+    /* Le soleil (vers 40 % de la largeur, en haut) et l'étoile SEO/GEO (en bas à droite) restent
+       nommés ; MCP Immo, sous le texte, non. */
     hideBefore: 0.38,
     logo: [1600, 255] as const,
     labels: {
       luminaa: { at: [1007, 100] as const, side: undefined },
       immo: { at: [635, 198] as const, side: undefined },
-      seogeo: { at: [825, 387] as const, side: undefined },
+      seogeo: { at: [1480, 640] as const, side: undefined, star: true },
     },
   },
   portrait: {

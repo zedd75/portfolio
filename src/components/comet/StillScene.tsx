@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { useFocus } from "@/components/system/focus";
 import type { ProjectId } from "@/lib/projects";
 import { bodies, stills, viewMode } from "./config";
+import { StillStar } from "./StillStar";
 
 type Point = readonly [number, number];
 
@@ -36,6 +37,7 @@ export function StillScene({ onReady }: { onReady: () => void }) {
   const offsetX = box ? (box.width - still.width * scale) * still.anchor[0] : 0;
   const offsetY = box ? (box.height - still.height * scale) * still.anchor[1] : 0;
   const place = ([x, y]: Point) => `translate3d(${offsetX + x * scale}px, ${offsetY + y * scale}px, 0)`;
+  const projectIds = Object.keys(still.labels) as Exclude<ProjectId, "cometstudio">[];
 
   return (
     <div ref={ref} className="still-scene" data-mode={mode}>
@@ -55,7 +57,13 @@ export function StillScene({ onReady }: { onReady: () => void }) {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={bodies.cometstudio.logo} alt="CometStudio" draggable={false} onClick={() => toggle("cometstudio")} />
           </div>
-          {(Object.keys(still.labels) as Exclude<ProjectId, "cometstudio">[]).map((id) => {
+          {/* Étoiles dessinées par le site, avant les noms : le nom passe par-dessus les rayons. */}
+          {projectIds.map((id) => {
+            const label = still.labels[id];
+            if (!("star" in label && label.star)) return null;
+            return <StillStar key={`star-${id}`} transform={place(label.at)} scale={scale} onClick={() => toggle(id)} />;
+          })}
+          {projectIds.map((id) => {
             const label = still.labels[id];
             /* Astre caché sous le texte de l'accroche : pas de nom flottant. */
             if (box && offsetX + label.at[0] * scale < box.width * still.hideBefore) return null;

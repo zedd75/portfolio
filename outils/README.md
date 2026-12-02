@@ -21,6 +21,7 @@ Un Chrome invisible qui utilise la vraie carte graphique (Direct3D 11) et émule
 | `check-landscape.mjs` | Téléphone couché : taille de la vidéo dans les fenêtres et en grand |
 | `check-telephone.mjs` | Tour complet sur téléphone debout et couché : accueil, les 4 fenêtres, parcours |
 | `check-player.mjs` | Lecteur vidéo : lecture, déplacement, pause, agrandir, Échap |
+| `check-fixe-noms.mjs` | Image fixe à 4 tailles d'écran : position et lisibilité des noms des projets |
 | `check-sun.mjs` | Rendu du soleil Luminaa de près |
 | `check-journey.mjs` | Section Parcours : texte dans le HTML, ligne qui se trace |
 | `check-chargement.mjs` | Écran de chargement à chaque visite, sans mémoire |
@@ -39,3 +40,10 @@ pour en faire une image : `node outils/maquettes/capture.mjs <page.html> <sortie
 `allege-noyau.mjs` allège le noyau rocheux fourni en `.glb` (garde la géométrie et l'image de
 couleur, retire le dos jamais vu, sommets en entiers courts) :
 `node outils/modeles/allege-noyau.mjs <source.glb> public/models/noyau-comete.glb`
+
+## images/ — préparer les images du site
+
+`image-fixe.mjs` fabrique l'image fixe « paysage » (mode sans animation) depuis l'original 4K :
+réduite à 2000 × 1000, l'étoile dorée de la queue effacée (l'étoile du Skill-MCP SEO/GEO est
+dessinée par le site, plus bas à droite), encodée en WebP :
+`node outils/images/image-fixe.mjs <comete-4K.png> public/stills/comete-paysage.webp`
