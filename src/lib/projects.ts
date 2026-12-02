@@ -28,7 +28,7 @@ export const projects: Record<ProjectId, Project> = {
     name: "CometStudio",
     status: "Projet principal · en production",
     summary: [
-      "Des sites pour restaurants, et le logiciel qui permet au restaurateur de les modifier lui-même, depuis son téléphone, entre deux services.",
+      "Des sites pour restaurants, et le logiciel qui permet au restaurateur de les modifier lui-même, depuis son téléphone, entre deux services ou à chaque changement de saison.",
     ],
     sections: [
       {
@@ -48,6 +48,10 @@ export const projects: Record<ProjectId, Project> = {
       "React 19, Vite, Supabase",
       "Plus de 500 tests automatisés",
       "Droits d'accès vérifiés dans la base de données",
+      /* Vérifiés dans le code de comet-studio le 02/12 (champs « en anglais », HistoriqueEditor, mfa). */
+      "Carte en français et en anglais",
+      "Historique : les 30 dernières versions gardées",
+      "Double authentification pour les administrateurs",
     ],
     video: { src: "/videos/cometstudio-demo.mp4", poster: "/videos/cometstudio-poster.jpg" },
     links: [
@@ -92,7 +96,7 @@ export const projects: Record<ProjectId, Project> = {
       "Une IA intégrée accompagne la direction du restaurant : statistiques, conseils, points à améliorer.",
       "Un projet que je mène en parallèle de CometStudio.",
     ],
-    facts: ["JavaScript natif, aucune dépendance", "Graphiques SVG faits main"],
+    facts: ["JavaScript natif, aucune dépendance", "Graphiques SVG faits main", "Assistant IA intégré : conseils et statistiques"],
     video: { src: "/videos/luminaa-demo.mp4", poster: "/videos/luminaa-poster.jpg" },
   },
 };
