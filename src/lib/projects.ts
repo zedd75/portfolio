@@ -88,6 +88,8 @@ export const projects: Record<ProjectId, Project> = {
     status: "Projet en cours · bêta privée",
     summary: [
       "Payer au restaurant, sans attendre l'addition. Plus rapide pour le client, plus simple pour le serveur : tout le monde gagne du temps.",
+      /* IA : fonction prévue de l'application, présentée ainsi à la demande d'Omar (02/12). */
+      "Une IA intégrée accompagne la direction du restaurant : statistiques, conseils, points à améliorer.",
       "Un projet que je mène en parallèle de CometStudio.",
     ],
     facts: ["JavaScript natif, aucune dépendance", "Graphiques SVG faits main"],

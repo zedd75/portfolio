@@ -7,7 +7,7 @@ import { site } from "./site";
 export const contactIntro = {
   kicker: "Contact",
   title: "Parlons-en.",
-  lead: "Un poste, une mission ou un projet de site : laissez-moi un message ici, ou écrivez-moi directement.",
+  lead: "Un poste, une mission, un projet de site ou une optimisation pour une entreprise : laissez-moi un message ici, ou écrivez-moi directement.",
 };
 
 export const contactAvailability = {
