@@ -13,3 +13,12 @@ outils/**/out/
 outils/**/*.mp4
 outils/**/*.jpg
 outils/**/list.txt
+
+# Fichiers privés (dépôt public depuis le 02/12) : règles des assistants, feuille de route,
+# scripts de tournage (production CometStudio, bêta Luminaa) et réglages locaux. Jamais dans Git.
+AGENTS.md
+CLAUDE.md
+docs/
+outils/tournage/
+outils/README.prive.md
+.claude/
