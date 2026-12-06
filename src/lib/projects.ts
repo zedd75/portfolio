@@ -56,8 +56,9 @@ export const projects: Record<ProjectId, Project> = {
     video: { src: "/videos/cometstudio-demo.mp4", poster: "/videos/cometstudio-poster.jpg" },
     links: [
       { label: "Voir CometStudio", href: "https://comet-studio.vercel.app" },
-      /* Le Doric : la gamme Prestige, le modèle le plus abouti. */
-      { label: "Site de démonstration : Le Doric", href: "https://bisbis-templates.vercel.app/?client=doric" },
+      /* Raat Rani : nouveau modèle de démonstration choisi par Omar (06/12), à la place du Doric.
+         La vidéo, elle, a été tournée sur le Doric. */
+      { label: "Site de démonstration : Raat Rani", href: "https://bisbis-templates.vercel.app/?client=raat-rani" },
     ],
   },
   seogeo: {
