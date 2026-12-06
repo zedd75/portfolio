@@ -55,7 +55,7 @@ export const chapters: Chapter[] = [
     datetime: "2026-07-21",
     title: "CometStudio, le vrai chantier",
     text: "Des sites pour restaurants, et le logiciel pour les modifier soi-même. Pour le faire exister, j'apprends le design, les logos en SVG, React, Supabase, le SQL, les tests et la sécurité. Il est en production.",
-    links: [{ label: "Voir CometStudio", href: "https://comet-studio.vercel.app" }],
+    links: [{ label: "Voir CometStudio", href: "https://cometstudio.eu" }],
   },
   {
     when: "Novembre 2026",
